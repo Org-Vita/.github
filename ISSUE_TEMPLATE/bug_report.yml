@@ -1,0 +1,120 @@
+name: 🐛 Bug Report
+description: Reporte um erro ou comportamento inesperado
+title: "[BUG] "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por reportar um bug! Por favor, preencha as informações abaixo para nos ajudar a reproduzir e corrigir o problema.
+
+  - type: checkboxes
+    id: prerequisites
+    attributes:
+      label: Pré-requisitos
+      options:
+        - label: Verifiquei se o bug já não foi reportado nas issues existentes
+          required: true
+        - label: Estou usando a versão mais recente (branch develop/main)
+          required: true
+
+  - type: input
+    id: project
+    attributes:
+      label: Projeto Afetado
+      description: Qual projeto da VITA está com o bug?
+      placeholder: "Ex: BioTrace, VITA Website, Outro"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Ambiente
+      description: Onde o bug ocorre?
+      options:
+        - Development (local)
+        - Staging
+        - Production
+        - Não sei / Não se aplica
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Descrição do Bug
+      description: Descreva o bug de forma clara e concisa
+      placeholder: O que aconteceu? O que era esperado?
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Passos para Reproduzir
+      description: Passos numerados para reproduzir o comportamento
+      placeholder: |
+        1. Vá para '...'
+        2. Clique em '...'
+        3. Role até '...'
+        4. Veja o erro
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Comportamento Esperado
+      description: O que deveria acontecer?
+      placeholder: Descreva o comportamento correto esperado
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Comportamento Atual
+      description: O que acontece de fato?
+      placeholder: Descreva o comportamento incorreto observado
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / Screenshots / Vídeos
+      description: Cole logs relevantes, screenshots ou link para vídeo (opcional)
+      render: text
+      placeholder: |
+        Error: ...
+        at ...
+
+  - type: input
+    id: version
+    attributes:
+      label: Versão / Commit
+      description: Versão da aplicação ou hash do commit onde o bug ocorre
+      placeholder: "Ex: v0.1.0 / abc1234"
+
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severidade
+      options:
+        - Crítica (sistema inoperante, perda de dados)
+        - Alta (funcionalidade principal quebrada)
+        - Média (funcionalidade parcial afetada)
+        - Baixa (problema cosmético/menor)
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacidade (BioTrace)
+      options:
+        - label: Este bug NÃO envolve dados de saúde/sensíveis
+          required: true
+        - label: Se envolve dados sensíveis, NÃO incluí dados reais no relato
+          required: true
