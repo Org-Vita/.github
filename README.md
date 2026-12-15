@@ -176,30 +176,6 @@ bash .github/setup-git-hooks.sh
 
 ---
 
-## 📞 Contatos
-
-| Assunto | Email |
-|---------|-------|
-| Geral | `contato@vita.org.br` |
-| Segurança (vulnerabilidades) | `security@vita.org.br` ou [Security Advisory](https://github.com/Org-Vita/.github/security/advisories/new) |
-| Privacidade / LGPD (DPO: Murilo) | `privacy@vita.org.br` |
-| Conduta | `conduct@vita.org.br` |
-
----
-
-## 📝 Co-Autoria
-
-> **Regra da organização**: Quando um colaborador trabalha com IA (Claude Code), o commit inclui **apenas** o humano + IA como co-autores.
-
-```text
-Co-Authored-By: Murilo <murilo.belizario12@gmail.com>
-Co-Authored-By: Claude Code <noreply@anthropic.com>
-```
-
-O mesmo vale para Caio ou qualquer outro membro.
-
----
-
 ## 📄 Licença
 
 Este repositório de configurações é interno da organização VITA. Projetos individuais definem suas próprias licenças.
