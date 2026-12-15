@@ -1,0 +1,262 @@
+# CI Workflow Template - VITA Organization
+# Copie para o repositório do projeto (ex: BioTrace/.github/workflows/ci.yml)
+# e adapte conforme a stack tecnológica
+
+name: CI
+
+on:
+  push:
+    branches: [develop, main, staging]
+  pull_request:
+    branches: [develop, main, staging]
+  workflow_dispatch:
+
+# Permissões mínimas necessárias
+permissions:
+  contents: read
+  pull-requests: read
+  security-events: write  # para code scanning
+
+# Cancela runs anteriores na mesma branch/PR
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # ===========================================
+  # LINT & FORMAT CHECK
+  # ===========================================
+  lint:
+    name: Lint & Format
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # Node.js / npm
+      - name: Setup Node.js
+        if: hashFiles('**/package.json') != ''
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies (npm)
+        if: hashFiles('**/package-lock.json') != ''
+        run: npm ci
+
+      - name: Run lint (npm)
+        if: hashFiles('**/package.json') != ''
+        run: npm run lint --if-present
+
+      - name: Run format check (npm)
+        if: hashFiles('**/package.json') != ''
+        run: npm run format:check --if-present
+
+      # Python
+      - name: Setup Python
+        if: hashFiles('**/pyproject.toml') != '' || hashFiles('**/requirements*.txt') != ''
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install dependencies (Python)
+        if: hashFiles('**/requirements*.txt') != ''
+        run: |
+          pip install -r requirements.txt
+          pip install ruff black isort
+
+      - name: Run lint (Python - ruff)
+        if: hashFiles('**/pyproject.toml') != '' || hashFiles('**/requirements*.txt') != ''
+        run: ruff check .
+
+      - name: Run format check (Python - black/isort)
+        if: hashFiles('**/pyproject.toml') != '' || hashFiles('**/requirements*.txt') != ''
+        run: |
+          black --check .
+          isort --check-only .
+
+      # Rust
+      - name: Setup Rust
+        if: hashFiles('**/Cargo.toml') != ''
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - name: Cache Rust dependencies
+        if: hashFiles('**/Cargo.toml') != ''
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: ${{ runner.os }}-cargo-${{ hashFiles('**/Cargo.lock') }}
+
+      - name: Run fmt check (Rust)
+        if: hashFiles('**/Cargo.toml') != ''
+        run: cargo fmt --all -- --check
+
+      - name: Run clippy (Rust)
+        if: hashFiles('**/Cargo.toml') != ''
+        run: cargo clippy --all-targets --all-features -- -D warnings
+
+  # ===========================================
+  # TESTS
+  # ===========================================
+  test:
+    name: Tests
+    runs-on: ubuntu-latest
+    needs: lint
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # Node.js tests
+      - name: Setup Node.js
+        if: hashFiles('**/package.json') != ''
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies (npm)
+        if: hashFiles('**/package-lock.json') != ''
+        run: npm ci
+
+      - name: Run tests (npm)
+        if: hashFiles('**/package.json') != ''
+        run: npm test --if-present
+
+      # Python tests
+      - name: Setup Python
+        if: hashFiles('**/pyproject.toml') != '' || hashFiles('**/requirements*.txt') != ''
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install test deps (Python)
+        if: hashFiles('**/requirements*.txt') != ''
+        run: |
+          pip install -r requirements.txt
+          pip install pytest pytest-cov
+
+      - name: Run tests (Python)
+        if: hashFiles('**/pyproject.toml') != '' || hashFiles('**/requirements*.txt') != ''
+        run: pytest --cov=./ --cov-report=xml
+
+      # Rust tests
+      - name: Setup Rust
+        if: hashFiles('**/Cargo.toml') != ''
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Rust
+        if: hashFiles('**/Cargo.toml') != ''
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: ${{ runner.os }}-cargo-${{ hashFiles('**/Cargo.lock') }}
+
+      - name: Run tests (Rust)
+        if: hashFiles('**/Cargo.toml') != ''
+        run: cargo test --all-features
+
+  # ===========================================
+  # SECURITY SCANNING
+  # ===========================================
+  security:
+    name: Security Scan
+    runs-on: ubuntu-latest
+    permissions:
+      security-events: write
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # Trivy - Container & filesystem scanner
+      - name: Run Trivy vulnerability scanner
+        uses: aquasecurity/trivy-action@master
+        with:
+          scan-type: 'fs'
+          scan-ref: '.'
+          format: 'sarif'
+          output: 'trivy-results.sarif'
+          severity: 'CRITICAL,HIGH'
+
+      - name: Upload Trivy results to GitHub Security
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: 'trivy-results.sarif'
+
+      # Dependabot alerts são automáticos via dependabot.yml
+
+  # ===========================================
+  # BUILD (exemplo genérico)
+  # ===========================================
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    needs: [lint, test]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # Exemplo: Build Docker
+      - name: Build Docker image
+        if: hashFiles('**/Dockerfile') != ''
+        run: |
+          docker build -t ${{ github.repository }}:${{ github.sha }} .
+
+      # Exemplo: Build Node.js
+      - name: Build Node.js
+        if: hashFiles('**/package.json') != ''
+        run: npm run build --if-present
+
+      # Exemplo: Build Rust
+      - name: Build Rust
+        if: hashFiles('**/Cargo.toml') != ''
+        uses: dtolnay/rust-toolchain@stable
+        run: cargo build --release --all-features
+
+  # ===========================================
+  # DEPLOY STAGING (apenas em merge para develop)
+  # ===========================================
+  deploy-staging:
+    name: Deploy Staging
+    runs-on: ubuntu-latest
+    needs: [lint, test, build, security]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/develop'
+    environment: staging
+    steps:
+      - name: Deploy to Staging
+        run: |
+          echo "Deploy para staging..."
+          # Adicione seu script de deploy aqui
+          # Ex: kubectl apply, vercel, netlify, etc.
+
+  # ===========================================
+  # RELEASE (apenas em tags versionadas)
+  # ===========================================
+  release:
+    name: Release
+    runs-on: ubuntu-latest
+    needs: [lint, test, build, security]
+    if: startsWith(github.ref, 'refs/tags/v')
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v1
+        with:
+          generate_release_notes: true
+          draft: false
+          prerelease: contains(github.ref, '-rc') || contains(github.ref, '-beta') || contains(github.ref, '-alpha')

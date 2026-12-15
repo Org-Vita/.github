@@ -1,0 +1,171 @@
+#!/bin/bash
+# Hook: commit-msg
+# Valida se a mensagem de commit segue Conventional Commits + regras BioTrace
+# Instalação: cp .github/hooks/commit-msg .git/hooks/commit-msg && chmod +x .git/hooks/commit-msg
+
+set -e
+
+COMMIT_MSG_FILE="$1"
+COMMIT_MSG=$(cat "$COMMIT_MSG_FILE")
+
+# Cores para output
+RED='\033[0;31m'
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+BLUE='\033[0;34m'
+NC='\033[0m' # No Color
+
+# Padrão Conventional Commits estendido (inclui security, privacy)
+# formato: <tipo>(<escopo>): <descrição>
+CONVENTIONAL_REGEX='^(feat|fix|docs|style|refactor|perf|test|chore|ci|security|privacy)(\([a-z0-9\-]+\))?: .{1,72}'
+
+# Tipos válidos
+VALID_TYPES="feat|fix|docs|style|refactor|perf|test|chore|ci|security|privacy"
+
+# Escopos válidos BioTrace
+VALID_SCOPES="auth|pdf|ocr|exams|profiles|sharing|dashboard|diary|api|web|db|infra|docs"
+
+# ===========================================
+# FUNÇÕES AUXILIARES
+# ===========================================
+print_error() {
+    echo -e "${RED}❌ $1${NC}" >&2
+}
+
+print_warning() {
+    echo -e "${YELLOW}⚠️  $1${NC}" >&2
+}
+
+print_success() {
+    echo -e "${GREEN}✅ $1${NC}" >&2
+}
+
+print_info() {
+    echo -e "${BLUE}ℹ️  $1${NC}" >&2
+}
+
+# ===========================================
+# VALIDAÇÕES
+# ===========================================
+
+# 1. Não validar merges automáticos (Merge branch, Revert, etc.)
+if echo "$COMMIT_MSG" | grep -qE '^(Merge|Revert) '; then
+    print_info "Merge/Revert commit detectado — pulando validação"
+    exit 0
+fi
+
+# 2. Não validar commits de fixup/squash
+if echo "$COMMIT_MSG" | grep -qE '^(fixup!|squash!) '; then
+    print_info "Fixup/squash commit detectado — pulando validação"
+    exit 0
+fi
+
+# 3. Validar formato Conventional Commits
+if ! echo "$COMMIT_MSG" | head -1 | grep -qE "$CONVENTIONAL_REGEX"; then
+    print_error "Formato de commit inválido!"
+    echo ""
+    echo "Esperado: <tipo>(<escopo>): <descrição>"
+    echo ""
+    echo "Tipos válidos: feat, fix, docs, style, refactor, perf, test, chore, ci, security, privacy"
+    echo "Escopos válidos: auth, pdf, ocr, exams, profiles, sharing, dashboard, diary, api, web, db, infra, docs"
+    echo ""
+    echo "Exemplos:"
+    echo "  feat(exams): adiciona importação de hemograma via PDF"
+    echo "  fix(ocr): corrige parsing de decimal com vírgula"
+    echo "  privacy(api): remove log de valores de exames"
+    echo ""
+    echo "Sua mensagem:"
+    echo "  $(echo "$COMMIT_MSG" | head -1)"
+    exit 1
+fi
+
+# 4. Extrair partes para validações específicas
+FIRST_LINE=$(echo "$COMMIT_MSG" | head -1)
+TYPE=$(echo "$FIRST_LINE" | sed -E 's/^([a-z]+)\(.*$/\1/')
+SCOPE=$(echo "$FIRST_LINE" | sed -E 's/^[a-z]+\(([a-z0-9\-]+)\).*$/\1/')
+DESCRIPTION=$(echo "$FIRST_LINE" | sed -E 's/^[a-z]+\([a-z0-9\-]+\): (.*)$/\1/')
+
+# 5. Validar tipo
+if ! echo "$TYPE" | grep -qE "^($VALID_TYPES)$"; then
+    print_error "Tipo inválido: '$TYPE'"
+    echo "Tipos válidos: feat, fix, docs, style, refactor, perf, test, chore, ci, security, privacy"
+    exit 1
+fi
+
+# 6. Validar escopo (se presente)
+if [ -n "$SCOPE" ] && ! echo "$SCOPE" | grep -qE "^($VALID_SCOPES)$"; then
+    print_warning "Escopo não padrão: '$SCOPE'"
+    echo "Escopos sugeridos: auth, pdf, ocr, exams, profiles, sharing, dashboard, diary, api, web, db, infra, docs"
+    echo "Continuando mesmo assim..."
+fi
+
+# 7. Validar descrição não vazia e imperativo
+if [ -z "$DESCRIPTION" ] || [ ${#DESCRIPTION} -lt 3 ]; then
+    print_error "Descrição muito curta ou vazia"
+    exit 1
+fi
+
+# 8. Verificar se começa com letra minúscula (imperativo)
+if ! echo "$DESCRIPTION" | grep -qE '^[a-z]'; then
+    print_warning "Descrição deveria começar com letra minúscula (imperativo: 'adiciona', 'corrige', 'remove')"
+    echo "Atual: '$DESCRIPTION'"
+fi
+
+# 9. Verificar tamanho da primeira linha (máx 72 chars recomendado, 100 hard)
+LINE_LENGTH=${#FIRST_LINE}
+if [ $LINE_LENGTH -gt 100 ]; then
+    print_error "Primeira linha muito longa ($LINE_LENGTH chars, máx 100)"
+    exit 1
+elif [ $LINE_LENGTH -gt 72 ]; then
+    print_warning "Primeira linha longa ($LINE_LENGTH chars, recomendado ≤ 72)"
+fi
+
+# 10. Verificar se há corpo explicativo para commits complexos
+# (feat, fix, refactor, security, privacy deveriam ter corpo se não for óbvio)
+if echo "$TYPE" | grep -qE '^(feat|fix|refactor|security|privacy)$'; then
+    BODY=$(echo "$COMMIT_MSG" | sed '1d' | sed '/^#/d' | sed '/^$/d' | head -1)
+    if [ -z "$BODY" ]; then
+        print_warning "Commits tipo '$TYPE' costumam precisar de corpo explicativo (motivação)"
+        echo "Considere adicionar uma linha em branco + explicação do PORQUÊ"
+    fi
+fi
+
+# 11. Verificar rodapé com issue (recomendado para feat/fix)
+HAS_FOOTER=$(echo "$COMMIT_MSG" | grep -E '(Closes|Fixes|Refs|Relates to) #[0-9]+' || true)
+if echo "$TYPE" | grep -qE '^(feat|fix)$' && [ -z "$HAS_FOOTER" ]; then
+    print_warning "Commits feat/fix deveriam referenciar issue: 'Closes #123' ou 'Refs #456'"
+fi
+
+# 12. Verificar Co-Authored-By se houver menção a IA/Claude no corpo
+if echo "$COMMIT_MSG" | grep -qiE '(claude|ia|ai|generated)'; then
+    HAS_COAUTHOR=$(echo "$COMMIT_MSG" | grep -i 'co-authored-by:.*claude' || true)
+    if [ -z "$HAS_COAUTHOR" ]; then
+        print_warning "Menção a IA detectada — adicione 'Co-Authored-By: Claude Code <noreply@anthropic.com>' no rodapé"
+    fi
+fi
+
+# 13. CHECK CRÍTICO: Dados sensíveis na mensagem (BioTrace)
+SENSITIVE_PATTERNS=(
+    '[0-9]\{1,3\}[.,][0-9]\+'  # Valores numéricos com decimal (ex: 12.5, 12,5)
+    'hemograma'
+    'leucócitos\|eritrócitos\|hemoglobina\|hematócrito\|plaquetas'
+    'glicose\|colesterol\|triglicerídeos\|ureia\|creatinina'
+    'paciente\|nome.*[A-Z][a-z]\+ [A-Z][a-z]\+'
+    'cpf\|rg\|sus'
+)
+
+for pattern in "${SENSITIVE_PATTERNS[@]}"; do
+    if echo "$COMMIT_MSG" | grep -qiE "$pattern"; then
+        print_error "⚠️  POSSÍVEL DADO SENSÍVEL DETECTADO NA MENSAGEM!"
+        echo "Padrão: $pattern"
+        echo "NUNCA inclua valores de exames, nomes de pacientes, CPF, etc. em commits."
+        echo "Se for falso positivo, use termos genéricos (ex: 'valores de referência' em vez de números)."
+        exit 1
+    fi
+done
+
+# ===========================================
+# SUCESSO
+# ===========================================
+print_success "Commit message válido: $TYPE($SCOPE): $DESCRIPTION"
+exit 0
