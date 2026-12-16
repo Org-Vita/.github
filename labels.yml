@@ -1,4 +1,4 @@
-# Labels Configuration - VITA Organization
+# Configuração de labels da organização VITA
 # Use com: gh label import < labels.yml (requer GitHub CLI)
 
 # Tipos de Issue

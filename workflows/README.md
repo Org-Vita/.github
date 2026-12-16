@@ -17,19 +17,24 @@ Templates de GitHub Actions para CI/CD padronizado.
 ```mermaid
 graph TD
     A[lint] --> B[test]
-    B --> C[security]
-    C --> D[build]
-    D --> E[deploy-staging]  -- push develop --> F[release] -- tags v* -->
+    A --> C[build]
+    B --> C
+    C --> D[deploy-staging]
+    E[security] --> D
+    A --> F[release]
+    B --> F
+    C --> F
+    E --> F
 ```
 
 | Job | Ferramentas | Gatilho |
 |-----|-------------|---------|
 | `lint` | ESLint/Prettier (Node), Ruff/Black/isort (Python), rustfmt/clippy (Rust) | Push/PR |
 | `test` | Jest/Vitest (Node), pytest (Python), cargo test (Rust) | Após lint ✅ |
-| `security` | **Trivy** (filesystem + container) → SARIF → GitHub Security tab | Após test ✅ |
-| `build` | Docker build, npm build, cargo build --release | Após security ✅ |
+| `security` | **Trivy** (filesystem + container) → SARIF → GitHub Security tab | Push/PR (em paralelo) |
+| `build` | Docker build, npm build, cargo build --release | Após lint e test ✅ |
 | `deploy-staging` | Deploy automático (kubectl, vercel, netlify, etc.) | **Apenas push `develop`** |
-| `release` | `softprops/action-gh-release` (changelog automático) | **Apenas tags `v*`** |
+| `release` | `softprops/action-gh-release` (notas automáticas) | Tags `v*` previstas; adicione um gatilho `push.tags` ao workflow para ativá-lo |
 
 ---
 

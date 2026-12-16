@@ -1,5 +1,5 @@
-# Dependabot Configuration - VITA Organization
-# Atualizações automáticas de dependências com PRs
+# Configuração do Dependabot para a organização VITA
+# Atualizações automáticas de dependências por pull requests
 
 version: 2
 updates:

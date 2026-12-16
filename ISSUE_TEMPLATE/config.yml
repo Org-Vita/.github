@@ -1,4 +1,4 @@
-# Configuração de templates de Issues - VITA Organization
+# Configuração dos templates de issues da VITA
 # Este arquivo configura o seletor de templates na criação de issues
 
 blank_issues_enabled: false

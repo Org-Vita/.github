@@ -1,4 +1,4 @@
-# Guia de Contribuição - VITA Organization
+# Guia de Contribuição da VITA
 
 > Obrigado por querer contribuir com os projetos da VITA! Este guia explica como participar de forma eficaz.
 
@@ -90,7 +90,7 @@ Antes de abrir o PR, verifique:
 ```typescript
 // ✅ Bom: validação explícita, sem dados sensíveis em logs
 function processExamPdf(file: File): ExamData {
-  if (!file.type === 'application/pdf') {
+  if (file.type !== 'application/pdf') {
     throw new ValidationError('Apenas PDFs são aceitos');
   }
   // ... processamento
@@ -172,7 +172,7 @@ Use: [Security Advisory](https://github.com/Org-Vita/.github/security/advisories
 
 Respeitamos todas as pessoas. Não toleramos:
 - Assédio, discriminação, linguagem ofensiva
-- Comportamento intimidador ou excluintente
+- Comportamento intimidador ou excludente
 - Violação de privacidade alheia
 
 Veja [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) completo.

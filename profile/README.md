@@ -2,16 +2,16 @@
 
 # VITA
 
-### Ciência, tecnologia e inovação
+### Visão, inovação, tecnologia e avanço
 
 Uma organização independente para idealizar, desenvolver e administrar projetos, pesquisas e iniciativas.
 
 <br>
 
-![Organização](https://img.shields.io/badge/organiza%C3%A7%C3%A3o-independente-555555?style=flat-square)
-![Áreas](https://img.shields.io/badge/%C3%A1reas-ci%C3%AAncia%20%C2%B7%20tecnologia%20%C2%B7%20engenharia-555555?style=flat-square)
-![Projeto inicial](https://img.shields.io/badge/projeto%20inicial-BioTrace-555555?style=flat-square)
-![Estado](https://img.shields.io/badge/BioTrace-em%20planejamento-555555?style=flat-square)
+![Organização](https://img.shields.io/badge/organiza%C3%A7%C3%A3o-independente-0F766E?style=flat-square)
+![Áreas](https://img.shields.io/badge/%C3%A1reas-ci%C3%AAncia%20%C2%B7%20tecnologia%20%C2%B7%20engenharia-0F766E?style=flat-square)
+![Projeto inicial](https://img.shields.io/badge/projeto%20inicial-BioTrace-0F766E?style=flat-square)
+![Estado](https://img.shields.io/badge/BioTrace-em%20planejamento-0F766E?style=flat-square)
 
 </div>
 
@@ -34,7 +34,7 @@ Ela não se limita a um único setor. Cada projeto tem propósito, identidade e 
 
 ## 🧬 Projeto inicial: BioTrace
 
-O **BioTrace** é uma iniciativa independente de tecnologia em saúde, e o primeiro projeto da VITA.
+O **BioTrace** é uma iniciativa independente de tecnologia em saúde e o primeiro projeto da VITA.
 
 Exames laboratoriais costumam ficar espalhados entre PDFs, dispositivos, e-mails e plataformas de laboratórios, o que dificulta consultar o histórico e comparar resultados ao longo do tempo. O BioTrace propõe uma aplicação web que centraliza esses exames, organiza os resultados e permite acompanhar sua evolução.
 
@@ -90,6 +90,6 @@ Projetos da VITA poderão receber contribuições de estudantes, desenvolvedores
 
 <div align="center">
 
-**VITA** · Ciência, tecnologia e inovação.
+**VITA** · Visão, inovação, tecnologia e avanço.
 
 </div>

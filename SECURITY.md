@@ -1,4 +1,4 @@
-# Política de Segurança - VITA Organization
+# Política de Segurança da VITA
 
 ## Versões Suportadas
 
@@ -48,7 +48,7 @@ Atualmente, a VITA mantém os seguintes projetos ativos:
 Seguimos **divulgação coordenada**:
 
 1. Você reporta privadamente
-2. Confirmamos recebimento (≤ 48h)
+2. Confirmamos o recebimento no prazo definido para a severidade
 3. Investigamos e validamos
 4. Desenvolvemos correção em branch privada
 5. Lançamos correção + advisory público simultaneamente
@@ -104,7 +104,7 @@ cp .env.example .env
 ```typescript
 // ✅ Validação de entrada
 function uploadPdf(file: File, userId: string) {
-  if (!file.type === 'application/pdf') throw new Error('Invalid file');
+  if (file.type !== 'application/pdf') throw new Error('Invalid file');
   if (file.size > 10_000_000) throw new Error('File too large');
   // Sanitize filename, validate user owns profile, etc.
 }

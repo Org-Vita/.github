@@ -1,4 +1,4 @@
-# Código de Conduta - VITA Organization
+# Código de Conduta da VITA
 
 ## Nosso Compromisso
 

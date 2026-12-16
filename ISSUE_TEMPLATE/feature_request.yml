@@ -113,5 +113,5 @@ body:
       options:
         - label: Esta feature NÃO expõe dados de saúde sem consentimento explícito
           required: true
-        - label: Se lida com dados sensíveis, inclui controles de acesso/permitsão
+        - label: Se lida com dados sensíveis, inclui controles de acesso/permissão
           required: true
