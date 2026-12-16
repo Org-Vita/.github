@@ -118,20 +118,20 @@ function process(file) {
 
 | Label | Cor | Uso |
 |-------|-----|-----|
-| `bug` | 🔴 #d73a4a | Algo não funciona |
-| `enhancement` | 🔵 #a2eeef | Nova funcionalidade/melhoria |
-| `documentation` | 🟢 #0075ca | Docs |
-| `good first issue` | 🟣 #7057ff | Iniciantes |
-| `help wanted` | 🟠 #fbca04 | Precisa de colaborador |
-| `priority: critical` | 🔴 #b60205 | Bloqueia release |
-| `priority: high` | 🟠 #d93f0b | Importante |
-| `priority: medium` | 🟡 #fbca04 | Normal |
-| `priority: low` | 🟢 #0e8a16 | Nice to have |
-| `security` | 🔴 #d73a4a | Vulnerabilidade |
-| `privacy` | 🟣 #5319e7 | LGPD/dados sensíveis |
-| `breaking change` | ⚫ #000000 | Quebra compatibilidade |
-| `triage` | ⚪ #ededed | Precisa análise |
-| `wip` | 🟡 #fef2c0 | Em andamento |
+| `bug` | #5482B4 | Algo não funciona |
+| `enhancement` | #7EA0C5 | Nova funcionalidade/melhoria |
+| `documentation` | #C2E8FF | Docs |
+| `good first issue` | #C2E8FF | Iniciantes |
+| `help wanted` | #7EA0C5 | Precisa de colaborador |
+| `priority: critical` | #011025 | Bloqueia release |
+| `priority: high` | #052659 | Importante |
+| `priority: medium` | #5482B4 | Normal |
+| `priority: low` | #7EA0C5 | Nice to have |
+| `security` | #052659 | Vulnerabilidade |
+| `privacy` | #011025 | LGPD/dados sensíveis |
+| `breaking change` | #011025 | Quebra compatibilidade |
+| `triage` | #C2E8FF | Precisa análise |
+| `wip` | #7EA0C5 | Em andamento |
 
 ---
 

@@ -8,10 +8,10 @@ Uma organização independente para idealizar, desenvolver e administrar projeto
 
 <br>
 
-![Organização](https://img.shields.io/badge/organiza%C3%A7%C3%A3o-independente-0F766E?style=flat-square)
-![Áreas](https://img.shields.io/badge/%C3%A1reas-ci%C3%AAncia%20%C2%B7%20tecnologia%20%C2%B7%20engenharia-0F766E?style=flat-square)
-![Projeto inicial](https://img.shields.io/badge/projeto%20inicial-BioTrace-0F766E?style=flat-square)
-![Estado](https://img.shields.io/badge/BioTrace-em%20planejamento-0F766E?style=flat-square)
+![Organização](https://img.shields.io/badge/organiza%C3%A7%C3%A3o-independente-5482B4?style=flat-square)
+![Áreas](https://img.shields.io/badge/%C3%A1reas-ci%C3%AAncia%20%C2%B7%20tecnologia%20%C2%B7%20engenharia-5482B4?style=flat-square)
+![Projeto inicial](https://img.shields.io/badge/projeto%20inicial-BioTrace-5482B4?style=flat-square)
+![Estado](https://img.shields.io/badge/BioTrace-em%20planejamento-5482B4?style=flat-square)
 
 </div>
 
