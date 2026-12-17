@@ -80,19 +80,13 @@
   color: "052659"
   description: "CI/CD, pipelines, automação"
 
-# Áreas (BioTrace)
+# Áreas (projeto)
 - name: "area: auth"
   color: "5482B4"
   description: "Autenticação/Autorização"
-- name: "area: pdf"
-  color: "7EA0C5"
-  description: "Processamento de PDF"
-- name: "area: ocr"
-  color: "C2E8FF"
-  description: "Reconhecimento óptico (OCR)"
-- name: "area: exams"
-  color: "5482B4"
-  description: "Gestão de exames/indicadores"
+
+
+
 - name: "area: profiles"
   color: "7EA0C5"
   description: "Perfis de usuário/múltiplos perfis"
