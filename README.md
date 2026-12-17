@@ -1,6 +1,5 @@
 # Org-Vita/.github
 
-> Configurações padrão da organização **VITA** para todos os repositórios.
 
 <div align="center">
 
