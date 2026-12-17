@@ -15,7 +15,7 @@ body:
       options:
         - label: Verifiquei se a funcionalidade já não foi sugerida nas issues existentes
           required: true
-        - label: Li a documentação e o escopo do projeto (Contexto-claude.md)
+        - label: Li a documentação e o escopo do projeto
           required: true
 
   - type: input
