@@ -7,6 +7,13 @@
 ![Organização](https://img.shields.io/badge/organiza%C3%A7%C3%A3o-independente-5482B4?style=flat-square)
 ![Áreas](https://img.shields.io/badge/%C3%A1reas-ci%C3%AAncia%20%C2%B7%20tecnologia%20%C2%B7%20engenharia-5482B4?style=flat-square)
 
+[![CI](https://github.com/Org-Vita/.github/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/Org-Vita/.github/actions/workflows/ci.yml)
+[![Último commit](https://img.shields.io/github/last-commit/Org-Vita/.github/develop?style=flat-square)](https://github.com/Org-Vita/.github/commits/develop/)
+[![Issues abertas](https://img.shields.io/github/issues/Org-Vita/.github?style=flat-square)](https://github.com/Org-Vita/.github/issues)
+[![Pull requests](https://img.shields.io/github/issues-pr/Org-Vita/.github?style=flat-square)](https://github.com/Org-Vita/.github/pulls)
+[![Contribuidores](https://img.shields.io/github/contributors/Org-Vita/.github?style=flat-square)](https://github.com/Org-Vita/.github/graphs/contributors)
+[![Estrelas](https://img.shields.io/github/stars/Org-Vita/.github?style=flat-square)](https://github.com/Org-Vita/.github/stargazers)
+
 </div>
 
 Este repositório define templates, políticas e automações compartilhadas entre os projetos da VITA. Configurações aqui servem como *fallback* — repositórios individuais podem sobrescrever com seus próprios arquivos.
