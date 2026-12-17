@@ -114,7 +114,7 @@ body:
     attributes:
       label: Privacidade e segurança
       options:
-        - label: Este bug NÃO envolve dados de saúde/sensíveis
+        - label: Este relato não inclui dados pessoais, credenciais ou informações confidenciais
           required: true
         - label: Se envolve dados sensíveis, NÃO incluí dados reais no relato
           required: true
