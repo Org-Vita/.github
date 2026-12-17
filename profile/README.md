@@ -6,8 +6,14 @@ Uma organização independente para idealizar, desenvolver e administrar projeto
 
 <br>
 
-![Organização](https://img.shields.io/badge/organiza%C3%A7%C3%A3o-independente-5482B4?style=flat-square)
-![Áreas](https://img.shields.io/badge/%C3%A1reas-ci%C3%AAncia%20%C2%B7%20tecnologia%20%C2%B7%20engenharia-5482B4?style=flat-square)
+<p>
+  <img src="https://img.shields.io/badge/Organiza%C3%A7%C3%A3o-Independente-5482B4" alt="Organização independente">
+  <img src="https://img.shields.io/badge/Atua%C3%A7%C3%A3o-Multidisciplinar-5482B4" alt="Atuação multidisciplinar">
+  <img src="https://img.shields.io/badge-%C3%81rea-Ci%C3%AAncia%20e%20pesquisa-5482B4" alt="Ciência e pesquisa">
+  <img src="https://img.shields.io/badge-%C3%81rea-Tecnologia%20e%20engenharia-5482B4" alt="Tecnologia e engenharia">
+  <img src="https://img.shields.io/badge-Foco-Inova%C3%A7%C3%A3o-5482B4" alt="Inovação">
+  <img src="https://img.shields.io/badge-Iniciativas-Empreendedorismo-5482B4" alt="Empreendedorismo">
+</p>
 
 </div>
 
