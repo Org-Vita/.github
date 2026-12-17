@@ -8,7 +8,7 @@ Git hooks compartilhados para validação local de commits.
 
 | Arquivo | Descrição |
 |---------|-----------|
-| [`commit-msg`](commit-msg) | Hook validador: Conventional Commits + escopos BioTrace + bloqueio dados sensíveis (LGPD) |
+| [`commit-msg`](commit-msg) | Hook validador: Conventional Commits + escopos de cada projeto + bloqueio dados sensíveis (LGPD) |
 
 ---
 
@@ -18,7 +18,7 @@ Git hooks compartilhados para validação local de commits.
 |---|-----------|------|
 | 1 | Formato Conventional Commits | ❌ Rejeita se inválido |
 | 2 | Tipo válido (`feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `chore`, `ci`, `security`, `privacy`) | ❌ Rejeita |
-| 3 | Escopo válido BioTrace (`auth`, `pdf`, `ocr`, `exams`, `profiles`, `sharing`, `dashboard`, `diary`, `api`, `web`, `db`, `infra`, `docs`) | ⚠️ Avisa se não padrão |
+| 3 | Escopo sugerido para o projeto (`auth`, `pdf`, `ocr`, `exams`, `profiles`, `sharing`, `dashboard`, `diary`, `api`, `web`, `db`, `infra`, `docs`) | ⚠️ Avisa se não padrão |
 | 4 | Descrição imperativa, minúscula, ≥3 chars | ❌ Rejeita / ⚠️ Avisa |
 | 5 | Tamanho linha 1 (≤100 hard, ≤72 recomendado) | ❌ Rejeita / ⚠️ Avisa |
 | 6 | Corpo explicativo para `feat`/`fix`/`refactor`/`security`/`privacy` | ⚠️ Avisa |
@@ -89,7 +89,7 @@ git commit
 # │ Protege dados sensíveis (LGPD)           → privacy         │
 # └────────────────────────────────────────────────────────────┘
 #
-# ┌─── ESCOPOS BioTrace (ONDE mexeu?) ────────────────────────┐
+# ┌─── ESCOPOS (ONDE mexeu?) ────────────────────────┐
 # │ auth  pdf  ocr  exams  profiles  sharing  dashboard       │
 # │ diary  api  web  db  infra  docs                             │
 # └────────────────────────────────────────────────────────────┘
