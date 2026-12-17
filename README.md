@@ -55,16 +55,6 @@ Este repositório define templates, políticas e automações compartilhadas ent
 
 ---
 
-## 🔐 Segurança e Privacidade
-
-- **NUNCA** commite segredos, tokens, chaves ou credenciais
-- Proteja dados pessoais e informações confidenciais
-- **SEMPRE** valide e sanitize entradas de usuários
-- **SEMPRE** verifique permissões antes de acessar recursos
-- Siga as normas de privacidade e segurança aplicáveis ao projeto
-
----
-
 ## 📄 Licença
 
 Este repositório de configurações é interno da organização VITA. Projetos individuais definem suas próprias licenças.
