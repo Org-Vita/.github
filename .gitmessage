@@ -1,16 +1,16 @@
 # <tipo>(<escopo>): <descrição curta imperativa, máx 72 chars>
 # │        │           │
 # │        │           └─> Resumo: O QUE foi feito (imperativo: "adiciona", "corrige", "remove")
-# │        └─> Onde: auth, pdf, ocr, exams, profiles, sharing, dashboard, diary, api, web, db, infra, docs
+# │        └─> Onde: api, web, ui, frontend, backend, db, infra, docs, tests, config, auth
 # └─> Tipo: feat, fix, docs, style, refactor, perf, test, chore, ci, security, privacy
 #
 # Exemplos:
-# feat(exams): adiciona importação de hemograma via PDF digital
-# fix(ocr): corrige parsing de valores decimais com vírgula
+# feat(api): adiciona endpoint de consulta
+# fix(ui): corrige alinhamento de componente
 # docs(readme): atualiza instruções de deploy para staging
 # refactor(db): normaliza tabela de indicadores laboratoriais
-# privacy(api): remove log de valores de exames em produção
-# security(pdf): sanitiza nome de arquivo no upload
+# privacy(api): protege informações confidenciais
+# security(api): valida dados recebidos
 #
 # ┌─── GUIA RÁPIDO: ESCOLHA O TIPO ────────────────────────────┐
 # │ O que o commit FAZ?                    → Tipo              │
@@ -27,11 +27,11 @@
 # │ Protege dados sensíveis (LGPD)         → privacy           │
 # └────────────────────────────────────────────────────────────┘
 #
-# ┌─── ESCOPOS BioTrace (ONDE mexeu?) ────────────────────────┐
+# ┌─── ESCOPOS (ONDE mexeu?) ────────────────────────┐
 # │ auth    → login, JWT, roles, permissions                   │
-# │ pdf     → upload, parsing, extração PDF                    │
-# │ ocr     → Tesseract, reconhecimento imagem                 │
-# │ exams   → CRUD exames, indicadores, valores                │
+# │ api     → endpoints e integrações                    │
+# │ ui      → interface e experiência do usuário                 │
+# │ db      → persistência e consultas                │
 # │ profiles → perfis usuário, múltiplos perfis                │
 # │ sharing → compartilhamento profissionais, links temp       │
 # │ dashboard → gráficos, evolução, visualização               │
@@ -44,9 +44,9 @@
 # └────────────────────────────────────────────────────────────┘
 #
 # ┌─── DESCRIÇÃO (imperativo, minúscula, específico) ─────────┐
-# │ ✅ adiciona importação PDF digital                         │
+# │ ✅ adiciona funcionalidade ao sistema                         │
 # │ ✅ corrige parsing decimal vírgula                         │
-# │ ✅ remove log valores hemograma                            │
+# │ ✅ remove informação confidencial dos logs                            │
 # │ ❌ Adiciona feature        ❌ Corrigi bug                  │
 # │ ❌ Melhora performance     ❌ Atualiza README              │
 # └────────────────────────────────────────────────────────────┘
@@ -77,5 +77,5 @@
 # [ ] Corpo explica motivação (se não for óbvio)?
 # [ ] Rodapé referencia issue relacionada?
 # [ ] Co-Authored-By incluído se IA ajudou?
-# [ ] NÃO contém dados sensíveis (valores de exames, nomes, etc.)?
+# [ ] NÃO contém dados sensíveis (dados pessoais, credenciais ou informações confidenciais)?
 # ------------------------------------------------------------
