@@ -27,7 +27,7 @@ Nos comprometemos a agir e interagir de maneiras que contribuam para uma comunid
 - Assédio público ou privado
 - Publicação de informações privadas de outras pessoas (endereço físico, email, etc.) sem permissão explícita
 - Qualquer conduta que possa ser razoavelmente considerada inadequada em um ambiente profissional
-- **Violação de privacidade de dados de saúde** (especialmente crítico para BioTrace)
+- Violação de privacidade, exposição de dados pessoais ou uso indevido de informações confidenciais
 
 ---
 
