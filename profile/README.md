@@ -2,7 +2,7 @@
 
 # VITA
 
-### Visão, inovação, tecnologia e avanço
+### Visão, Inovação, Tecnologia e Avanço
 
 Uma organização independente para idealizar, desenvolver e administrar projetos, pesquisas e iniciativas.
 
