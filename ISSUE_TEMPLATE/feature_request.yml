@@ -23,7 +23,7 @@ body:
     attributes:
       label: Projeto
       description: Para qual projeto da VITA é esta feature?
-      placeholder: "Ex: BioTrace"
+      placeholder: "Ex: projeto"
     validations:
       required: true
 
@@ -97,7 +97,7 @@ body:
   - type: checkboxes
     id: scope
     attributes:
-      label: Alinhamento com Escopo (BioTrace)
+      label: Alinhamento com os objetivos do projeto
       options:
         - label: Está alinhado com o escopo atual (exames de sangue, hemograma, PDF, web app)
           required: true
