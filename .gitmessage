@@ -1,77 +1,31 @@
-# <tipo>(<escopo>): <descrição curta imperativa, máx 72 chars>
-# │        │           │
-# │        │           └─> Resumo: O QUE foi feito (imperativo: "adiciona", "corrige", "remove")
-# │        └─> Onde: api, web, ui, frontend, backend, db, infra, docs, tests, config, auth
-# └─> Tipo: feat, fix, docs, style, refactor, perf, test, chore, ci, security, privacy
+# <tipo>(<escopo>): <descrição curta em português>
+#
+# Tipos: feat, fix, docs, style, refactor, perf, test, chore, ci, security, privacy
+# Escopos: api, web, ui, frontend, backend, db, infra, docs, tests, config, auth
 #
 # Exemplos:
 # feat(api): adiciona endpoint de consulta
 # fix(ui): corrige alinhamento de componente
-# docs(readme): atualiza instruções de deploy para staging
+# docs(readme): atualiza instruções de instalação
 # refactor(db): simplifica estrutura de registros
-# privacy(api): protege informações confidenciais
-# security(api): valida dados recebidos
+# security(auth): reforça validação de acesso
+# privacy(core): reduz exposição de informações
 #
-# ┌─── GUIA RÁPIDO: ESCOLHA O TIPO ────────────────────────────┐
-# │ O que o commit FAZ?                    → Tipo              │
-# │ Adiciona feature nova (usuário faz algo novo) → feat        │
-# │ Conserta bug quebrado                  → fix               │
-# │ Reorganiza código sem mudar comportamento → refactor       │
-# │ Melhora velocidade/memória             → perf              │
-# │ Adiciona/corrige testes                → test              │
-# │ Documentação (README, comments)        → docs              │
-# │ Formatação (sem lógica)                → style             │
-# │ Configs, deps, build, scripts          → chore             │
-# │ CI/CD (GitHub Actions, pipelines)      → ci                │
-# │ Vulnerabilidade/segurança              → security          │
-# │ Protege dados sensíveis (LGPD)         → privacy           │
-# └────────────────────────────────────────────────────────────┘
+# Use um escopo que represente a parte do projeto alterada.
+# Os escopos acima são sugestões; cada projeto pode definir os seus.
 #
-# ┌─── ESCOPOS (ONDE mexeu?) ────────────────────────┐
-
-# │ api     → endpoints e integrações                    │
-# │ ui      → interface e experiência do usuário                 │
-# │ db      → persistência e consultas                │
-# │ api     → endpoints, controllers, routes                   │
-# │ web     → frontend, páginas, componentes                   │
-# │ db      → migrations, schemas, models, queries             │
-# │ infra   → Docker, deploy, k8s, terraform                   │
-# │ docs    → README, docs/, comentários código                │
-# └────────────────────────────────────────────────────────────┘
-#
-# ┌─── DESCRIÇÃO (imperativo, minúscula, específico) ─────────┐
-# │ ✅ adiciona funcionalidade ao sistema                         │
-# │ ✅ corrige parsing decimal vírgula                         │
-# │ ✅ remove informação confidencial dos logs                            │
-# │ ❌ Adiciona feature        ❌ Corrigi bug                  │
-# │ ❌ Melhora performance     ❌ Atualiza README              │
-# └────────────────────────────────────────────────────────────┘
-#
-# ┌─── QUANDO PRECISA DE CORPO (linha em branco + explicação) ┐
-# │ SEMPRE: feat, fix, refactor, security, privacy             │
-# │ OPCIONAL: docs, style, chore, ci, test, perf               │
-# │ Corpo = POR QUE (motivação), não O QUE (código mostra)     │
-# └────────────────────────────────────────────────────────────┘
-#
-# Linhas iniciadas com # são ignoradas.
-# Corpo opcional abaixo (linha em branco obrigatória após o resumo).
-# Explique POR QUE a mudança foi necessária, não O QUE foi feito (o código mostra).
+# Descrição: comece com verbo no presente e seja objetivo.
+# Corpo: explique a motivação quando a mudança exigir contexto.
 #
 # Rodapé opcional:
 # Closes #123
 # Fixes #456
 # Refs #789
-# Co-Authored-By: Murilo <murilo.belizario12@gmail.com>
-# Co-Authored-By: Caio <caiosalmarques7@gmail.com>
-# BREAKING CHANGE: descrição da quebra e migração
+# Co-Authored-By: Nome <email@exemplo.com>
+# BREAKING CHANGE: descreva a quebra e como realizar a migração
 #
-# ------------------------------------------------------------
-# CHECKLIST MENTAL ANTES DE COMMITAR:
-# [ ] Mensagem segue Conventional Commits?
-# [ ] Escopo específico (não genérico)?
-# [ ] Descrição clara e imperativa?
-# [ ] Corpo explica motivação (se não for óbvio)?
-# [ ] Rodapé referencia issue relacionada?
-# [ ] Co-Authored-By incluído se IA ajudou?
-# [ ] NÃO contém dados sensíveis (dados pessoais, credenciais ou informações confidenciais)?
-# ------------------------------------------------------------
+# Checklist:
+# [ ] A mensagem segue Conventional Commits?
+# [ ] A descrição está em português e é clara?
+# [ ] O escopo representa a parte alterada?
+# [ ] Não há credenciais ou informações confidenciais?
