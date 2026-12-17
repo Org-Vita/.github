@@ -2,7 +2,7 @@
 
 > Configurações padrão da organização **VITA** para todos os repositórios.
 
-Este repositório define templates, políticas e automações compartilhadas entre todos os projetos da VITA (incluindo **BioTrace**). Configurações aqui servem como *fallback* — repositórios individuais podem sobrescrever com seus próprios arquivos.
+Este repositório define templates, políticas e automações compartilhadas entre os projetos da VITA. Configurações aqui servem como *fallback* — repositórios individuais podem sobrescrever com seus próprios arquivos.
 
 ---
 
@@ -44,25 +44,24 @@ Este repositório define templates, políticas e automações compartilhadas ent
 
 | Arquivo | Descrição |
 |---------|-----------|
-| `MERGE_COMMIT_TEMPLATE.md` | Convenção Conventional Commits + escopos BioTrace + exemplos |
+| `MERGE_COMMIT_TEMPLATE.md` | Convenção Conventional Commits + exemplos de escopos |
 | `CONTRIBUTING.md` | Guia completo: Git flow, padrões, segurança, labels, commits |
 | `CODE_OF_CONDUCT.md` | Contributor Covenant v2.1 adaptado |
-| `SECURITY.md` | Reporte responsável, divulgação coordenada, escopo BioTrace (LGPD) |
+| `SECURITY.md` | Reporte responsável e divulgação coordenada de vulnerabilidades |
 | `dependabot.yml` | Updates semanais: github-actions, docker, npm, pip, cargo, gomod |
-| `labels.yml` | 35 labels padronizados (tipos, prioridade, status, áreas BioTrace) |
+| `labels.yml` | Labels padronizados (tipos, prioridade, status e áreas) |
 | `.gitmessage` | Template no editor (`git commit`) com guias visuais |
 | `setup-git-hooks.sh` | Instala template + hooks + configs Git no repo do projeto |
 
 ---
 
-## 🔐 Segurança e Privacidade (Inegociável)
+## 🔐 Segurança e Privacidade
 
-- **Dados de saúde = dados sensíveis** (LGPD Art. 5º, II)
-- **NUNCA** commite segredos, tokens, chaves
-- **NUNCA** loggue valores de exames, nomes, CPF
-- **SEMPRE** valide e sanitize inputs
-- **SEMPRE** verifique autorização antes de acessar dados
-- Hook `commit-msg` **bloqueia** commits com dados sensíveis
+- **NUNCA** commite segredos, tokens, chaves ou credenciais
+- Proteja dados pessoais e informações confidenciais
+- **SEMPRE** valide e sanitize entradas de usuários
+- **SEMPRE** verifique permissões antes de acessar recursos
+- Siga as normas de privacidade e segurança aplicáveis ao projeto
 
 ---
 
