@@ -63,9 +63,9 @@ body:
   - type: checkboxes
     id: learning
     attributes:
-      label: Objetivo de Aprendizado (Murilo)
+      label: Objetivo de Aprendizado
       options:
-        - label: Gostaria de entender o "porquê" da resposta, não apenas a solução
+        - label: Gostaria de compreender os motivos por trás da resposta, não apenas a solução
           required: false
-        - label: Quero aprender a construir e manter, não apenas receber a resposta
+        - label: Quero compreender como construir e manter a solução
           required: false
