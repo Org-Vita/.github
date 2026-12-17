@@ -12,7 +12,6 @@ Uma organização independente para idealizar, desenvolver e administrar projeto
   <img src="https://img.shields.io/badge/Area-Ciencia%20e%20pesquisa-5482B4" alt="Ciência e pesquisa">
   <img src="https://img.shields.io/badge/Area-Tecnologia%20e%20engenharia-5482B4" alt="Tecnologia e engenharia">
   <img src="https://img.shields.io/badge/Foco-Inovacao-5482B4" alt="Inovação">
-  <img src="https://img.shields.io/badge/Iniciativas-Empreendedorismo-5482B4" alt="Empreendedorismo">
 </p>
 
 </div>
