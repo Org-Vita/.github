@@ -31,7 +31,7 @@ body:
         - Backend / API
         - DevOps / CI/CD / Deploy
         - Segurança / Privacidade / LGPD
-        - Extração PDF / OCR (projeto)
+        - Processamento e importação de dados
         - Processo de desenvolvimento / Git flow
         - Outro
     validations:
