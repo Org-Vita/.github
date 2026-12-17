@@ -49,7 +49,7 @@ Template de Pull Request padronizado para todos os repositórios da VITA.
 
 ### Via Terminal (GitHub CLI)
 ```bash
-gh pr create --title "feat(exams): adiciona importação PDF"
+gh pr create --title "feat(api): adiciona endpoint de consulta"
 # Abre editor com template preenchido → preenche → salva → PR criado
 ```
 
@@ -67,8 +67,8 @@ O template **não define a mensagem de merge** — use o [`MERGE_COMMIT_TEMPLATE
 
 ```bash
 gh pr merge 42 --merge \
-  --subject "feat(exams): adiciona importação PDF digital" \
-  --body "Implementa extração de texto nativo para PDFs digitais...
+  --subject "feat(api): adiciona endpoint de consulta" \
+  --body "Implementa o novo endpoint e padroniza a resposta...
 
 Closes #42
 Co-Authored-By: Murilo <murilo.belizario12@gmail.com>
