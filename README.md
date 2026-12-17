@@ -2,6 +2,13 @@
 
 > Configurações padrão da organização **VITA** para todos os repositórios.
 
+<div align="center">
+
+![Organização](https://img.shields.io/badge/organiza%C3%A7%C3%A3o-independente-5482B4?style=flat-square)
+![Áreas](https://img.shields.io/badge/%C3%A1reas-ci%C3%AAncia%20%C2%B7%20tecnologia%20%C2%B7%20engenharia-5482B4?style=flat-square)
+
+</div>
+
 Este repositório define templates, políticas e automações compartilhadas entre os projetos da VITA. Configurações aqui servem como *fallback* — repositórios individuais podem sobrescrever com seus próprios arquivos.
 
 ---
