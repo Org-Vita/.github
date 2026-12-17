@@ -45,8 +45,8 @@ contact_links:
 
 Todos os templates incluem validações de **privacidade/LGPD**:
 
-- **Bug/Feature**: Checkboxes obrigatórios confirmando que não vazam dados de saúde
-- **Feature**: Checkboxes de alinhamento com escopo (hemograma, PDF, web app)
+- **Bug/Feature**: Checkboxes para registrar requisitos de segurança e privacidade aplicáveis
+- **Feature**: Checkboxes de alinhamento com os objetivos e limites do projeto
 - **Question**: Foco em aprendizado (Murilo é estudante)
 
 ---
