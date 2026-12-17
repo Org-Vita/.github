@@ -1,6 +1,6 @@
 #!/bin/bash
 # Hook: commit-msg
-# Valida se a mensagem de commit segue Conventional Commits + regras BioTrace
+# Valida se a mensagem de commit segue Conventional Commits e boas práticas gerais
 # Instalação: cp .github/hooks/commit-msg .git/hooks/commit-msg && chmod +x .git/hooks/commit-msg
 
 set -e
@@ -22,8 +22,8 @@ CONVENTIONAL_REGEX='^(feat|fix|docs|style|refactor|perf|test|chore|ci|security|p
 # Tipos válidos
 VALID_TYPES="feat|fix|docs|style|refactor|perf|test|chore|ci|security|privacy"
 
-# Escopos válidos BioTrace
-VALID_SCOPES="auth|pdf|ocr|exams|profiles|sharing|dashboard|diary|api|web|db|infra|docs"
+# Escopos comuns (a lista é apenas uma sugestão)
+VALID_SCOPES="api|web|ui|frontend|backend|db|infra|docs|tests|config|auth|security|deps|core"
 
 # ===========================================
 # FUNÇÕES AUXILIARES
@@ -67,12 +67,12 @@ if ! echo "$COMMIT_MSG" | head -1 | grep -qE "$CONVENTIONAL_REGEX"; then
     echo "Esperado: <tipo>(<escopo>): <descrição>"
     echo ""
     echo "Tipos válidos: feat, fix, docs, style, refactor, perf, test, chore, ci, security, privacy"
-    echo "Escopos válidos: auth, pdf, ocr, exams, profiles, sharing, dashboard, diary, api, web, db, infra, docs"
+    echo "Escopos sugeridos: api, web, ui, frontend, backend, db, infra, docs, tests, config, auth, security, deps, core"
     echo ""
     echo "Exemplos:"
-    echo "  feat(exams): adiciona importação de hemograma via PDF"
-    echo "  fix(ocr): corrige parsing de decimal com vírgula"
-    echo "  privacy(api): remove log de valores de exames"
+    echo "  feat(api): adiciona endpoint de consulta"
+    echo "  fix(ui): corrige alinhamento de componente"
+    echo "  security(auth): reforça validação de acesso"
     echo ""
     echo "Sua mensagem:"
     echo "  $(echo "$COMMIT_MSG" | head -1)"
@@ -95,7 +95,7 @@ fi
 # 6. Validar escopo (se presente)
 if [ -n "$SCOPE" ] && ! echo "$SCOPE" | grep -qE "^($VALID_SCOPES)$"; then
     print_warning "Escopo não padrão: '$SCOPE'"
-    echo "Escopos sugeridos: auth, pdf, ocr, exams, profiles, sharing, dashboard, diary, api, web, db, infra, docs"
+    echo "Escopos sugeridos: api, web, ui, frontend, backend, db, infra, docs, tests, config, auth, security, deps, core"
     echo "Continuando mesmo assim..."
 fi
 
@@ -144,22 +144,18 @@ if echo "$COMMIT_MSG" | grep -qiE '(claude|ia|ai|generated)'; then
     fi
 fi
 
-# 13. CHECK CRÍTICO: Dados sensíveis na mensagem (BioTrace)
+# 13. Verificar possíveis credenciais expostas na mensagem
 SENSITIVE_PATTERNS=(
-    '[0-9]\{1,3\}[.,][0-9]\+'  # Valores numéricos com decimal (ex: 12.5, 12,5)
-    'hemograma'
-    'leucócitos\|eritrócitos\|hemoglobina\|hematócrito\|plaquetas'
-    'glicose\|colesterol\|triglicerídeos\|ureia\|creatinina'
-    'paciente\|nome.*[A-Z][a-z]\+ [A-Z][a-z]\+'
-    'cpf\|rg\|sus'
+    'gh[pousr]_[A-Za-z0-9]{20,}'
+    'AKIA[0-9A-Z]{16}'
+    '-----BEGIN ([A-Z ]+ )?PRIVATE KEY-----'
+    '(password|passwd|secret)[[:space:]]*=[[:space:]]*[^[:space:]]+'
 )
 
 for pattern in "${SENSITIVE_PATTERNS[@]}"; do
     if echo "$COMMIT_MSG" | grep -qiE "$pattern"; then
-        print_error "⚠️  POSSÍVEL DADO SENSÍVEL DETECTADO NA MENSAGEM!"
-        echo "Padrão: $pattern"
-        echo "NUNCA inclua valores de exames, nomes de pacientes, CPF, etc. em commits."
-        echo "Se for falso positivo, use termos genéricos (ex: 'valores de referência' em vez de números)."
+        print_error "Possível credencial ou segredo detectado na mensagem!"
+        echo "Remova o valor confidencial da mensagem de commit."
         exit 1
     fi
 done
