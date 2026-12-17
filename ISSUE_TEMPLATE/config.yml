@@ -1,0 +1,14 @@
+# Configuração dos templates de issues da VITA
+# Este arquivo configura o seletor de templates na criação de issues
+
+blank_issues_enabled: false
+contact_links:
+  - name: 📖 Repositórios da VITA
+    url: https://github.com/orgs/Org-Vita/repositories
+    about: Consulte a documentação técnica antes de abrir uma issue
+  - name: 💬 Discussões Gerais
+    url: https://github.com/orgs/Org-Vita/discussions
+    about: Para perguntas, ideias e discussões não técnicas
+  - name: 🔒 Vulnerabilidade de Segurança
+    url: https://github.com/Org-Vita/.github/security/policy
+    about: Reporte vulnerabilidades de forma responsável

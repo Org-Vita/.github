@@ -1,0 +1,71 @@
+name: ❓ Pergunta / Dúvida
+description: Faça uma pergunta técnica sobre os projetos VITA
+title: "[QUESTION] "
+labels: ["question", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Tem uma dúvida técnica? Antes de abrir, verifique:
+        - [Documentação do projeto](https://github.com/orgs/Org-Vita/repositories)
+        - [Discussões da Organização](https://github.com/orgs/Org-Vita/discussions)
+        - Issues existentes (abertas e fechadas)
+
+  - type: input
+    id: project
+    attributes:
+      label: Projeto Relacionado
+      placeholder: "Ex: projeto"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Categoria
+      options:
+        - Arquitetura / Design de sistema
+        - Stack tecnológica / Ferramentas
+        - Banco de dados / Modelagem
+        - Frontend / UI
+        - Backend / API
+        - DevOps / CI/CD / Deploy
+        - Segurança / Privacidade / LGPD
+        - Processamento e importação de dados
+        - Processo de desenvolvimento / Git flow
+        - Outro
+    validations:
+      required: true
+
+  - type: textarea
+    id: question
+    attributes:
+      label: Sua Pergunta
+      description: Seja específico. Inclua contexto do que você já tentou ou pesquisou.
+      placeholder: |
+        Estou tentando fazer X...
+        Já tentei Y e Z...
+        Minha dúvida é: ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Contexto Adicional
+      description: Código relevante, configs, erros, links, etc.
+      placeholder: |
+        ```typescript
+        // trecho de código relevante
+        ```
+      render: text
+
+  - type: checkboxes
+    id: learning
+    attributes:
+      label: Objetivo de Aprendizado
+      options:
+        - label: Gostaria de compreender os motivos por trás da resposta, não apenas a solução
+          required: false
+        - label: Quero compreender como construir e manter a solução
+          required: false

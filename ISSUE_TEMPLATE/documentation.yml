@@ -1,0 +1,85 @@
+name: 📝 Documentação
+description: Reporte problemas ou sugira melhorias na documentação
+title: "[DOCS] "
+labels: ["documentation", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ajude-nos a melhorar a documentação dos projetos VITA!
+
+  - type: input
+    id: project
+    attributes:
+      label: Projeto
+      description: Qual projeto da VITA?
+      placeholder: "Ex: projeto, VITA Website, Org-Vita/.github"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: doc_type
+    attributes:
+      label: Tipo de Documentação
+      options:
+        - README principal
+        - Documentação técnica (arquitetura, API, etc.)
+        - Guia de contribuição
+        - Documentação de API
+        - Changelog / Release notes
+        - Comentários no código
+        - Outro
+    validations:
+      required: true
+
+  - type: dropdown
+    id: issue_type
+    attributes:
+      label: Tipo de Problema
+      options:
+        - Informação faltando
+        - Informação incorreta/desatualizada
+        - Confusa ou difícil de entender
+        - Erro de formatação/links quebrados
+        - Tradução necessária (PT/EN)
+        - Sugestão de nova seção
+        - Outro
+    validations:
+      required: true
+
+  - type: input
+    id: location
+    attributes:
+      label: Localização
+      description: Arquivo, seção ou URL onde está o problema
+      placeholder: "Ex: README.md seção 7.2, ou https://github.com/.../blob/main/docs/arquivo.md"
+    validations:
+      required: true
+
+  - type: textarea
+    id: current
+    attributes:
+      label: Conteúdo Atual (se aplicável)
+      description: O que está escrito atualmente?
+      placeholder: Cole o trecho atual aqui...
+      render: markdown
+
+  - type: textarea
+    id: suggested
+    attributes:
+      label: Sugestão de Melhoria
+      description: Como deveria ficar? (ou descreva o que falta)
+      placeholder: Sua sugestão de texto, estrutura, ou explicação...
+      render: markdown
+
+  - type: checkboxes
+    id: standards
+    attributes:
+      label: Padrões de Documentação VITA
+      options:
+        - label: Segue princípios: clareza > quantidade, linguagem profissional, sem promessas exageradas
+          required: true
+        - label: Diferencia claramente: implementado vs planejado vs possibilidade futura
+          required: true
+        - label: Mantém coerência com identidade: científica, minimalista, tecnológica
+          required: true
