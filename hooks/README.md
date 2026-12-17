@@ -1,116 +1,47 @@
-# Hooks
+# Hooks do Git
 
-Git hooks compartilhados para validação local de commits.
+Hooks compartilhados para aplicar verificações locais antes da criação de commits.
 
----
-
-## 📄 Arquivo
+## Arquivos
 
 | Arquivo | Descrição |
-|---------|-----------|
-| [`commit-msg`](commit-msg) | Hook validador: Conventional Commits + escopos de cada projeto + bloqueio dados sensíveis (LGPD) |
+|---|---|
+| [`commit-msg`](commit-msg) | Valida o formato da mensagem e verifica padrões comuns de credenciais expostas. |
 
----
+## O que o hook verifica
 
-## 🛡️ O Que Valida (`commit-msg`)
+| Verificação | Ação |
+|---|---|
+| Formato Conventional Commits | Rejeita mensagens fora do padrão |
+| Tipos de commit permitidos | Rejeita tipos não reconhecidos |
+| Escopos sugeridos | Apenas avisa sobre escopos não padronizados |
+| Descrição e tamanho da mensagem | Rejeita descrições inválidas ou excessivamente longas |
+| Referência a issue | Recomenda referência em commits de funcionalidade e correção |
+| Possíveis credenciais | Rejeita padrões comuns de tokens e chaves privadas |
 
-| # | Validação | Ação |
-|---|-----------|------|
-| 1 | Formato Conventional Commits | ❌ Rejeita se inválido |
-| 2 | Tipo válido (`feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `chore`, `ci`, `security`, `privacy`) | ❌ Rejeita |
-| 3 | Escopo sugerido para o projeto (`auth`, `pdf`, `ocr`, `exams`, `profiles`, `sharing`, `dashboard`, `diary`, `api`, `web`, `db`, `infra`, `docs`) | ⚠️ Avisa se não padrão |
-| 4 | Descrição imperativa, minúscula, ≥3 chars | ❌ Rejeita / ⚠️ Avisa |
-| 5 | Tamanho linha 1 (≤100 hard, ≤72 recomendado) | ❌ Rejeita / ⚠️ Avisa |
-| 6 | Corpo explicativo para `feat`/`fix`/`refactor`/`security`/`privacy` | ⚠️ Avisa |
-| 7 | Rodapé com issue (`Closes #123`, `Refs #456`) para `feat`/`fix` | ⚠️ Avisa |
-| 8 | `Co-Authored-By: Claude Code` se menciona IA | ⚠️ Avisa |
-| 9 | **🚨 Dados sensíveis** (valores exames, nomes, CPF, termos hemograma) | ❌ **BLOQUEIA** |
+O hook não substitui ferramentas de análise de segurança e não garante a detecção de todos os segredos. Nunca inclua credenciais, dados pessoais ou informações confidenciais no histórico do Git.
 
----
+## Instalação
 
-## 🚫 Padrões Bloqueados (LGPD)
+### Com o script de configuração
 
-O hook **rejeita o commit** se detecta (case-insensitive):
-
-- Números decimais: `12.5`, `12,5` (valores de exames)
-- Termos hemograma: `hemoglobina`, `leucócitos`, `eritrócitos`, `plaquetas`, `hematócrito`
-- Outros exames: `glicose`, `colesterol`, `triglicerídeos`, `ureia`, `creatinina`
-- Dados pessoais: `paciente`, `nome próprio`, `cpf`, `rg`, `sus`
-
-> **Por que?** Commits ficam no histórico **para sempre**. Vazar dado de saúde viola LGPD.
-
----
-
-## 📦 Instalação
-
-### Opção 1: Script Automático (Recomendado)
-```bash
-# No repo do projeto
-cp .github/hooks/commit-msg .github/hooks/
-cp .github/setup-git-hooks.sh .github/
-bash .github/setup-git-hooks.sh
-# Instala: template .gitmessage + hook commit-msg + hook prepare-commit-msg + configs Git
-```
-
-### Opção 2: Manual
-```bash
-cp .github/hooks/commit-msg /seu-repo/.git/hooks/commit-msg
-chmod +x /seu-repo/.git/hooks/commit-msg
-git config commit.template .gitmessage
-```
-
----
-
-## ⚡ Como Funciona
+No repositório que contém os arquivos compartilhados, execute:
 
 ```bash
-$ git commit -m "fix(exams): corrige hemoglobina 14.5"
-❌ POSSÍVEL DADO SENSÍVEL DETECTADO!
-Padrão: hemoglobina
-NUNCA inclua valores de exames, nomes de pacientes, CPF, etc. em commits.
-
-$ git commit -m "fix(exams): corrige parsing decimal vírgula"
-✅ Commit message válido: fix(exams): corrige parsing decimal vírgula
+bash setup-git-hooks.sh
 ```
 
----
+Consulte o próprio script para verificar os caminhos e configurações aplicados.
 
-## 📝 Template de Commit (`.gitmessage`)
-
-O script também configura o template que abre no editor:
+### Instalação manual
 
 ```bash
-git commit
-# Abre editor com guias visuais:
-# ┌─── GUIA RÁPIDO: ESCOLHA O TIPO ────────────────────────────┐
-# │ Adiciona feature nova (...)              → feat            │
-# │ Conserta bug quebrado                    → fix             │
-# │ Vulnerabilidade/segurança                → security        │
-# │ Protege dados sensíveis (LGPD)           → privacy         │
-# └────────────────────────────────────────────────────────────┘
-#
-# ┌─── ESCOPOS (ONDE mexeu?) ────────────────────────┐
-# │ auth  pdf  ocr  exams  profiles  sharing  dashboard       │
-# │ diary  api  web  db  infra  docs                             │
-# └────────────────────────────────────────────────────────────┘
-#
-# ┌─── DESCRIÇÃO (imperativo, minúscula, específico) ─────────┐
-# │ ✅ adiciona importação PDF digital                         │
-# │ ✅ corrige parsing decimal vírgula                         │
-# │ ❌ Adiciona feature        ❌ Corrigi bug                  │
-# └────────────────────────────────────────────────────────────┘
+cp hooks/commit-msg /caminho/do/repositorio/.git/hooks/commit-msg
+chmod +x /caminho/do/repositorio/.git/hooks/commit-msg
 ```
 
----
+## Mensagens de commit
 
-## 📦 Como Usar Em Novo Repo
+O modelo [`.gitmessage`](../.gitmessage) apresenta orientações e exemplos para criar mensagens consistentes.
 
-```bash
-# Copia hook + script de setup
-cp .github/hooks/commit-msg /seu-repo/.github/hooks/
-cp .github/setup-git-hooks.sh /seu-repo/.github/
-
-# Roda setup
-cd /seu-repo
-bash .github/setup-git-hooks.sh
-```
+Os tipos seguem a convenção Conventional Commits. As descrições devem ser escritas em português, e os escopos devem refletir a estrutura de cada projeto.
