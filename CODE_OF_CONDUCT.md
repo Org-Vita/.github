@@ -18,7 +18,7 @@ Nos comprometemos a agir e interagir de maneiras que contribuam para uma comunid
 - Assumir responsabilidade e pedir desculpas aos afetados por nossos erros, aprendendo com a experiência
 - Focar no que é melhor não apenas para nós como indivíduos, mas para a comunidade geral
 - Usar linguagem acolhedora e inclusiva
-- Ser paciente com quem está aprendendo (especialmente estudantes como Murilo)
+- Ser paciente e respeitoso com pessoas em diferentes níveis de experiência
 
 ### Comportamentos inaceitáveis:
 
