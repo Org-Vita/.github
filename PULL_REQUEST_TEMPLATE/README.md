@@ -32,7 +32,7 @@ Template de Pull Request padronizado para todos os repositórios da VITA.
 - [ ] CHANGELOG atualizado (se aplicável)
 
 ### 🔒 Segurança e Privacidade (quando aplicável)
-- [ ] **NÃO** expõe dados de saúde em logs, erros ou responses
+- [ ] **NÃO** expõe dados pessoais, credenciais ou informações confidenciais em logs, erros ou respostas
 - [ ] **NUNCA** hardcodeia credenciais, tokens ou chaves
 - [ ] Validação/sanitização de entrada adequada
 - [ ] Controles de autorização/permissão implementados
