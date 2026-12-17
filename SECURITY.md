@@ -1,141 +1,88 @@
-# Política de Segurança - VITA Organization
+# Política de Segurança da VITA
 
 ## Versões Suportadas
 
-Atualmente, a VITA mantém os seguintes projetos ativos:
-
-| Projeto | Versão Suportada | Status |
-|---------|------------------|--------|
-| BioTrace | Em desenvolvimento (branch `develop`) | 🚧 Planejamento |
-| VITA Website | `main` | ✅ Ativo |
-
-**Nota**: BioTrace ainda não possui versão funcional lançada. Esta política se aplica ao código em desenvolvimento.
+Cada projeto da VITA mantém seu próprio ciclo de versões e define quais versões recebem atualizações de segurança. Consulte a documentação do repositório correspondente para obter essa informação.
 
 ---
 
 ## Reportando Vulnerabilidades
 
-**NÃO** abra issue pública para vulnerabilidades de segurança.
+**Não abra uma issue pública para relatar vulnerabilidades de segurança.**
 
-### Canais Privados (Preferenciais)
+Utilize os [GitHub Security Advisories](https://github.com/Org-Vita/.github/security/advisories/new) ou o canal privado indicado no repositório do projeto afetado.
 
-1. **GitHub Security Advisories** (recomendado):
-   - https://github.com/Org-Vita/.github/security/advisories/new
-   - Ou no repositório específico do projeto (ex: BioTrace)
+### O que incluir no relatório
 
-2. **Email**: `security@vita.org.br`
+- Descrição da vulnerabilidade e de seu impacto potencial;
+- Passos para reproduzir o problema, quando possível;
+- Versões ou commits potencialmente afetados;
+- Sugestões de mitigação ou correção, se houver;
+- Informações de contato para acompanhamento.
 
-### O que Incluir no Relatório
+Evite incluir dados pessoais, credenciais, tokens ou informações confidenciais no relatório.
 
-- Descrição da vulnerabilidade e impacto potencial
-- Passos para reproduzir (PoC se possível)
-- Versões/commits afetados
-- Sugestão de mitigação ou correção (se tiver)
-- Seus dados de contato para follow-up
+### Tratamento dos relatos
 
-### Tempo de Resposta
+A equipe responsável pelo projeto analisará o relato, confirmará seu recebimento quando possível, investigará o problema e coordenará a correção e a divulgação responsável.
 
-| Severidade | Confirmação | Atualização | Correção |
-|------------|-------------|-------------|----------|
-| Crítica | ≤ 24h | ≤ 72h | ≤ 7 dias |
-| Alta | ≤ 48h | ≤ 5 dias | ≤ 14 dias |
-| Média/Baixa | ≤ 5 dias | ≤ 14 dias | Próximo release |
+Os prazos de resposta e correção podem variar conforme a gravidade, a complexidade e a disponibilidade da equipe responsável.
 
 ---
 
 ## Divulgação Responsável
 
-Seguimos **divulgação coordenada**:
+A VITA adota, sempre que possível, o processo de divulgação coordenada:
 
-1. Você reporta privadamente
-2. Confirmamos recebimento (≤ 48h)
-3. Investigamos e validamos
-4. Desenvolvemos correção em branch privada
-5. Lançamos correção + advisory público simultaneamente
-6. Crédito ao reporter (se desejado) no advisory
+1. A vulnerabilidade é comunicada por um canal privado;
+2. O recebimento é confirmado;
+3. O problema é investigado e validado;
+4. A equipe responsável prepara e testa uma correção;
+5. A correção e as informações públicas são divulgadas de forma coordenada;
+6. O crédito a quem reportou pode ser incluído, caso a pessoa autorize.
 
-**Não** divulgue publicamente antes da correção ser lançada.
-
----
-
-## Escopo de Segurança (BioTrace)
-
-Por lidar com **dados de saúde sensíveis** (LGPD Art. 5º, II), o BioTrace tem requisitos elevados:
-
-### Proteção de Dados
-- Criptografia em trânsito: TLS 1.3+
-- Criptografia em repouso: AES-256
-- Minimização: coletar apenas necessário
-- Pseudonimização quando possível
-- Logs: **apenas metadados** (nunca valores de exames)
-
-### Controle de Acesso
-- Autenticação forte (MFA opcional mas recomendado)
-- Autorização baseada em roles (RBAC)
-- Perfis isolados (um usuário ≠ um perfil)
-- Compartilhamento: temporário, revogável, auditado
-
-### Auditoria
-- Log de todos acessos a dados sensíveis
-- Retenção de logs: mínimo 1 ano (LGPD)
-- Alertas para acessos anômalos
+Solicitamos que detalhes técnicos que permitam explorar a vulnerabilidade não sejam divulgados publicamente antes da disponibilização de uma correção ou de uma orientação de mitigação.
 
 ---
 
 ## Boas Práticas para Contribuidores
 
-### Segredos
-```bash
-# ❌ NUNCA commite
-echo "DATABASE_URL=postgres://user:pass@host/db" > .env
-git add .env
+### Segredos e credenciais
 
-# ✅ SEMPRE use .env.example + variáveis de ambiente
-cp .env.example .env
-# Edite .env localmente (gitignored)
-```
+- Nunca inclua senhas, tokens, chaves privadas ou credenciais no controle de versão;
+- Utilize variáveis de ambiente e arquivos locais ignorados pelo Git;
+- Mantenha arquivos de exemplo sem valores reais;
+- Revogue e substitua imediatamente credenciais que tenham sido expostas.
 
 ### Dependências
-- `dependabot` habilitado para updates automáticos
-- Revise `npm audit` / `cargo audit` / `pip-audit` antes de merge
-- Prefira dependências bem mantidas, populares
 
-### Código
-```typescript
-// ✅ Validação de entrada
-function uploadPdf(file: File, userId: string) {
-  if (!file.type === 'application/pdf') throw new Error('Invalid file');
-  if (file.size > 10_000_000) throw new Error('File too large');
-  // Sanitize filename, validate user owns profile, etc.
-}
+- Mantenha dependências atualizadas;
+- Revise alertas de segurança e relatórios de auditoria;
+- Prefira dependências mantidas e compatíveis com as necessidades do projeto.
 
-// ❌ Sem validação
-function upload(file, userId) { return save(file); }
-```
+### Desenvolvimento
+
+- Valide entradas recebidas de usuários e sistemas externos;
+- Aplique o princípio do menor privilégio;
+- Verifique permissões antes de permitir acesso ou alterações em recursos;
+- Evite registrar dados pessoais, credenciais ou informações confidenciais em logs;
+- Utilize criptografia e controles de acesso adequados à natureza dos dados tratados.
 
 ---
 
-## Hall of Fame / Reconhecimento
+## Reconhecimento
 
-Agradecemos publicamente (com permissão) pesquisadores que reportam vulnerabilidades responsavelmente.
-
-| Pesquisador | Vulnerabilidade | Data | Projeto |
-|-------------|-----------------|------|---------|
-| — | — | — | — |
+Agradecemos às pessoas que reportam vulnerabilidades de forma responsável. O reconhecimento público será realizado somente com autorização da pessoa responsável pelo relato.
 
 ---
 
 ## Contato
 
-- **Segurança**: `security@vita.org.br`
-- **Privacidade/LGPD**: `privacy@vita.org.br` (DPO: Murilo Belizário)
-- **Geral**: `contato@vita.org.br`
+Para vulnerabilidades, utilize os [GitHub Security Advisories](https://github.com/Org-Vita/.github/security/advisories/new) ou consulte as instruções de segurança do repositório afetado.
 
 ---
 
-## Referências Legais
+## Referências
 
-- **LGPD** (Lei 13.709/2018) - Dados de saúde = dados sensíveis (Art. 5º, II)
-- **Marco Civil da Internet** (Lei 12.965/2014)
-- **Código de Defesa do Consumidor** (Lei 8.078/1990)
-- **Resolução CFM 2.217/2018** - Prontuário eletrônico
+- [Lei Geral de Proteção de Dados Pessoais (LGPD)](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm)
+- [GitHub - Sobre a divulgação coordenada de vulnerabilidades](https://docs.github.com/en/code-security/security-advisories)

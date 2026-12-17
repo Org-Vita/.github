@@ -1,8 +1,31 @@
 # Org-Vita/.github
 
-> Configurações padrão da organização **VITA** para todos os repositórios.
 
-Este repositório define templates, políticas e automações compartilhadas entre todos os projetos da VITA (incluindo **BioTrace**). Configurações aqui servem como *fallback* — repositórios individuais podem sobrescrever com seus próprios arquivos.
+<div align="center">
+
+  <p>
+    <a href="ISSUE_TEMPLATE/">
+      <img src="https://img.shields.io/badge/Templates-Issues-5482B4" alt="Templates de Issues">
+    </a>
+    <a href="PULL_REQUEST_TEMPLATE/">
+      <img src="https://img.shields.io/badge/Templates-Pull%20Requests-5482B4" alt="Template de Pull Requests">
+    </a>
+    <a href="workflows/">
+      <img src="https://img.shields.io/badge/Automação-GitHub%20Actions-5482B4" alt="Workflows de automação">
+    </a>
+    <a href="hooks/">
+      <img src="https://img.shields.io/badge/Padronização-Git%20Hooks-5482B4" alt="Git Hooks">
+    </a>
+    <a href="SECURITY.md">
+      <img src="https://img.shields.io/badge/Políticas-Segurança-5482B4" alt="Política de segurança">
+    </a>
+    <a href="dependabot.yml">
+      <img src="https://img.shields.io/badge/Dependências-Dependabot-5482B4" alt="Atualização de dependências">
+    </a>
+  </p>
+</div>
+
+Este repositório define templates, políticas e automações compartilhadas entre os projetos da VITA. Configurações aqui servem como *fallback* — repositórios individuais podem sobrescrever com seus próprios arquivos.
 
 ---
 
@@ -44,49 +67,14 @@ Este repositório define templates, políticas e automações compartilhadas ent
 
 | Arquivo | Descrição |
 |---------|-----------|
-| `MERGE_COMMIT_TEMPLATE.md` | Convenção Conventional Commits + escopos BioTrace + exemplos |
+| `MERGE_COMMIT_TEMPLATE.md` | Convenção Conventional Commits + exemplos de escopos |
 | `CONTRIBUTING.md` | Guia completo: Git flow, padrões, segurança, labels, commits |
 | `CODE_OF_CONDUCT.md` | Contributor Covenant v2.1 adaptado |
-| `SECURITY.md` | Reporte responsável, divulgação coordenada, escopo BioTrace (LGPD) |
+| `SECURITY.md` | Reporte responsável e divulgação coordenada de vulnerabilidades |
 | `dependabot.yml` | Updates semanais: github-actions, docker, npm, pip, cargo, gomod |
-| `labels.yml` | 35 labels padronizados (tipos, prioridade, status, áreas BioTrace) |
+| `labels.yml` | Labels padronizados (tipos, prioridade, status e áreas) |
 | `.gitmessage` | Template no editor (`git commit`) com guias visuais |
 | `setup-git-hooks.sh` | Instala template + hooks + configs Git no repo do projeto |
-
----
-
-## ⚙️ Como Usar Em Um Novo Repositório
-
-```bash
-# 1. No repo do projeto (ex: BioTrace)
-cd /caminho/do/projeto
-
-# 2. Copia arquivos desejados
-cp -r ../.github/ISSUE_TEMPLATE .github/
-cp ../.github/PULL_REQUEST_TEMPLATE/pull_request_template.md .github/PULL_REQUEST_TEMPLATE/
-cp ../.github/.gitmessage .github/
-cp ../.github/hooks/commit-msg .github/hooks/
-cp ../.github/setup-git-hooks.sh .github/
-
-# 3. Roda setup (instala template + hooks + configs)
-bash .github/setup-git-hooks.sh
-
-# 4. Adapta para o projeto (ex: workflows/ci.yml com stack real)
-# 5. Importa labels: gh label import < .github/labels.yml
-```
-
-> **Nota**: Arquivos em `.github/` do repositório do projeto **sobrescrevem** os da organização.
-
----
-
-## 🔐 Segurança e Privacidade (Inegociável)
-
-- **Dados de saúde = dados sensíveis** (LGPD Art. 5º, II)
-- **NUNCA** commite segredos, tokens, chaves
-- **NUNCA** loggue valores de exames, nomes, CPF
-- **SEMPRE** valide e sanitize inputs
-- **SEMPRE** verifique autorização antes de acessar dados
-- Hook `commit-msg` **bloqueia** commits com dados sensíveis
 
 ---
 

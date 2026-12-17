@@ -1,4 +1,4 @@
-# Guia de Contribuição - VITA Organization
+# Guia de Contribuição da VITA
 
 > Obrigado por querer contribuir com os projetos da VITA! Este guia explica como participar de forma eficaz.
 
@@ -9,7 +9,7 @@
 - **Clareza > Quantidade**: Prefira contribuições pequenas, bem explicadas e testadas
 - **Aprenda contribuindo**: Valorizamos quem quer entender o "porquê", não só o "como"
 - **Seja crítico**: Aponte problemas, sugira alternativas, questione decisões
-- **Privacidade primeiro**: Dados de saúde são sensíveis - trate com máximo cuidado
+- **Privacidade primeiro**: Proteja dados pessoais, informações confidenciais e credenciais
 - **Progressivo**: Entregas pequenas e verificáveis > grandes mudanças de uma vez
 
 ---
@@ -17,15 +17,15 @@
 ## 🚀 Como Começar
 
 ### 1. Escolha um Projeto
-- **BioTrace**: Tecnologia em saúde (exames laboratoriais) - *projeto principal atual*
-- **VITA Website**: Site institucional da organização
-- **Outros**: Futuros projetos da VITA
+- Consulte os repositórios da organização e escolha a iniciativa com a qual deseja contribuir.
+- Leia o README e a documentação do projeto para compreender seus objetivos e tecnologias.
+- Se tiver dúvidas sobre onde contribuir, abra uma discussão ou uma issue do tipo *Question*.
 
 ### 2. Configure o Ambiente
 ```bash
 # Clone o repositório desejado
-git clone https://github.com/CaioStack/BioTrace.git  # Exemplo BioTrace
-cd BioTrace
+git clone https://github.com/Org-Vita/NOME-DO-REPOSITORIO.git
+cd NOME-DO-REPOSITORIO
 
 # Siga o README do projeto para setup local
 ```
@@ -73,7 +73,7 @@ Antes de abrir o PR, verifique:
 - [ ] Código passa lint/format do projeto
 - [ ] Testes passam localmente
 - [ ] Documentação atualizada (se aplicável)
-- [ ] **BioTrace**: Privacidade e segurança validadas
+- [ ] Requisitos de segurança e privacidade do projeto verificados
 - [ ] Preencheu o [template de PR](PULL_REQUEST_TEMPLATE/pull_request_template.md)
 
 ---
@@ -86,25 +86,9 @@ Antes de abrir o PR, verifique:
 - Comentários para "porquê", não "o quê"
 - Tratamento de erros explícito
 
-### BioTrace Específico
-```typescript
-// ✅ Bom: validação explícita, sem dados sensíveis em logs
-function processExamPdf(file: File): ExamData {
-  if (!file.type === 'application/pdf') {
-    throw new ValidationError('Apenas PDFs são aceitos');
-  }
-  // ... processamento
-  logger.info('PDF processado', { fileName: file.name, examType: 'hemograma' });
-  // NUNCA: logger.info('Dados:', examData) // Vaza dados de saúde!
-}
+### Segurança e Privacidade
 
-// ❌ Ruim: sem validação, logs perigosos
-function process(file) {
-  const data = extract(file);
-  console.log(data); // PERIGO: dados de saúde no console!
-  return data;
-}
-```
+Adapte os cuidados ao tipo de informação e aos riscos envolvidos no projeto. Não registre dados pessoais, credenciais ou informações confidenciais em logs. Valide entradas e limite o acesso aos recursos conforme as permissões necessárias.
 
 ### Segurança Obrigatória
 - **NUNCA** commite segredos (`.env`, chaves, tokens)
@@ -118,20 +102,20 @@ function process(file) {
 
 | Label | Cor | Uso |
 |-------|-----|-----|
-| `bug` | 🔴 #d73a4a | Algo não funciona |
-| `enhancement` | 🔵 #a2eeef | Nova funcionalidade/melhoria |
-| `documentation` | 🟢 #0075ca | Docs |
-| `good first issue` | 🟣 #7057ff | Iniciantes |
-| `help wanted` | 🟠 #fbca04 | Precisa de colaborador |
-| `priority: critical` | 🔴 #b60205 | Bloqueia release |
-| `priority: high` | 🟠 #d93f0b | Importante |
-| `priority: medium` | 🟡 #fbca04 | Normal |
-| `priority: low` | 🟢 #0e8a16 | Nice to have |
-| `security` | 🔴 #d73a4a | Vulnerabilidade |
-| `privacy` | 🟣 #5319e7 | LGPD/dados sensíveis |
-| `breaking change` | ⚫ #000000 | Quebra compatibilidade |
-| `triage` | ⚪ #ededed | Precisa análise |
-| `wip` | 🟡 #fef2c0 | Em andamento |
+| `bug` | #5482B4 | Algo não funciona |
+| `enhancement` | #7EA0C5 | Nova funcionalidade/melhoria |
+| `documentation` | #C2E8FF | Docs |
+| `good first issue` | #C2E8FF | Iniciantes |
+| `help wanted` | #7EA0C5 | Precisa de colaborador |
+| `priority: critical` | #011025 | Bloqueia release |
+| `priority: high` | #052659 | Importante |
+| `priority: medium` | #5482B4 | Normal |
+| `priority: low` | #7EA0C5 | Nice to have |
+| `security` | #052659 | Vulnerabilidade |
+| `privacy` | #011025 | LGPD/dados sensíveis |
+| `breaking change` | #011025 | Quebra compatibilidade |
+| `triage` | #C2E8FF | Precisa análise |
+| `wip` | #7EA0C5 | Em andamento |
 
 ---
 
@@ -153,18 +137,17 @@ Veja [MERGE_COMMIT_TEMPLATE.md](MERGE_COMMIT_TEMPLATE.md) para detalhes.
 
 ---
 
-## 🔒 Segurança e Privacidade (Crítico para BioTrace)
+## 🔒 Segurança e Privacidade
 
 ### Reporte de Vulnerabilidades
 **NÃO** abra issue pública para falhas de segurança.
 Use: [Security Advisory](https://github.com/Org-Vita/.github/security/advisories/new) ou email `security@vita.org.br`
 
-### Dados de Saúde
-- Trate **todo** dado laboratorial como sensível (LGPD Art. 5º, II)
-- Logs: **apenas metadados** (timestamp, user_id, action, resource_id)
-- **NUNCA** valores de exames, nomes de pacientes, diagnósticos em logs
-- Criptografia em trânsito (TLS 1.3+) e em repouso (AES-256)
-- Minimização: colete apenas o necessário
+### Proteção de Informações
+- Colete e utilize apenas os dados necessários à finalidade do projeto.
+- Proteja informações pessoais e confidenciais durante o armazenamento e a transmissão.
+- Defina controles de acesso adequados.
+- Respeite a legislação e as normas aplicáveis ao contexto do projeto.
 
 ---
 
@@ -172,7 +155,7 @@ Use: [Security Advisory](https://github.com/Org-Vita/.github/security/advisories
 
 Respeitamos todas as pessoas. Não toleramos:
 - Assédio, discriminação, linguagem ofensiva
-- Comportamento intimidador ou excluintente
+- Comportamento intimidador ou excludente
 - Violação de privacidade alheia
 
 Veja [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) completo.

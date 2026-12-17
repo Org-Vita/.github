@@ -15,7 +15,7 @@ body:
       options:
         - label: Verifiquei se a funcionalidade já não foi sugerida nas issues existentes
           required: true
-        - label: Li a documentação e o escopo do projeto (Contexto-claude.md)
+        - label: Li a documentação e o escopo do projeto
           required: true
 
   - type: input
@@ -23,7 +23,7 @@ body:
     attributes:
       label: Projeto
       description: Para qual projeto da VITA é esta feature?
-      placeholder: "Ex: BioTrace"
+      placeholder: "Ex: projeto"
     validations:
       required: true
 
@@ -97,13 +97,13 @@ body:
   - type: checkboxes
     id: scope
     attributes:
-      label: Alinhamento com Escopo (BioTrace)
+      label: Alinhamento com os objetivos do projeto
       options:
-        - label: Está alinhado com o escopo atual (exames de sangue, hemograma, PDF, web app)
+        - label: Está alinhado com os objetivos e o escopo atual do projeto
           required: true
         - label: NÃO adiciona complexidade desnecessária ou abstrações prematuras
           required: true
-        - label: Respeita princípios de privacidade e segurança de dados de saúde
+        - label: Respeita os princípios de privacidade e segurança aplicáveis
           required: true
 
   - type: checkboxes
@@ -111,7 +111,7 @@ body:
     attributes:
       label: Privacidade e Dados Sensíveis
       options:
-        - label: Esta feature NÃO expõe dados de saúde sem consentimento explícito
+        - label: Esta funcionalidade não expõe informações confidenciais nem permite acesso sem autorização
           required: true
-        - label: Se lida com dados sensíveis, inclui controles de acesso/permitsão
+        - label: Se lida com dados sensíveis, inclui controles de acesso/permissão
           required: true

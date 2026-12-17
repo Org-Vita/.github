@@ -47,8 +47,8 @@ Fixes #
 - [ ] CHANGELOG atualizado (se aplicável)
 - [ ] Documentação técnica atualizada (se aplicável)
 
-### Segurança e Privacidade (BioTrace)
-- [ ] **NÃO** expõe dados de saúde/sensíveis em logs, erros ou responses
+### Segurança e Privacidade
+- [ ] **NÃO** expõe dados pessoais, credenciais ou informações confidenciais em logs, erros ou respostas
 - [ ] **NÃO** hardcodeia credenciais, tokens ou chaves
 - [ ] Validação de entrada adequada (sanitização, validação)
 - [ ] Controles de autorização/permissão implementados (se aplicável)
@@ -72,7 +72,7 @@ Fixes #
 
 ### Foco da Revisão
 - [ ] Lógica de negócio correta
-- [ ] Segurança e privacidade (especialmente BioTrace)
+- [ ] Segurança e privacidade (em todos os projetos)
 - [ ] Performance
 - [ ] Manutenibilidade / Legibilidade
 - [ ] Testes adequados

@@ -1,5 +1,5 @@
-# CI Workflow Template - VITA Organization
-# Copie para o repositório do projeto (ex: BioTrace/.github/workflows/ci.yml)
+# Template de workflow de CI da organização VITA
+# Copie este workflow para .github/workflows/ci.yml no repositório desejado.
 # e adapte conforme a stack tecnológica
 
 name: CI
@@ -219,9 +219,12 @@ jobs:
         run: npm run build --if-present
 
       # Exemplo: Build Rust
-      - name: Build Rust
+      - name: Setup Rust
         if: hashFiles('**/Cargo.toml') != ''
         uses: dtolnay/rust-toolchain@stable
+
+      - name: Build Rust
+        if: hashFiles('**/Cargo.toml') != ''
         run: cargo build --release --all-features
 
   # ===========================================

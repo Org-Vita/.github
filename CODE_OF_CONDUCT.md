@@ -1,4 +1,4 @@
-# Código de Conduta - VITA Organization
+# Código de Conduta da VITA
 
 ## Nosso Compromisso
 
@@ -18,7 +18,7 @@ Nos comprometemos a agir e interagir de maneiras que contribuam para uma comunid
 - Assumir responsabilidade e pedir desculpas aos afetados por nossos erros, aprendendo com a experiência
 - Focar no que é melhor não apenas para nós como indivíduos, mas para a comunidade geral
 - Usar linguagem acolhedora e inclusiva
-- Ser paciente com quem está aprendendo (especialmente estudantes como Murilo)
+- Ser paciente e respeitoso com pessoas em diferentes níveis de experiência
 
 ### Comportamentos inaceitáveis:
 
@@ -27,7 +27,7 @@ Nos comprometemos a agir e interagir de maneiras que contribuam para uma comunid
 - Assédio público ou privado
 - Publicação de informações privadas de outras pessoas (endereço físico, email, etc.) sem permissão explícita
 - Qualquer conduta que possa ser razoavelmente considerada inadequada em um ambiente profissional
-- **Violação de privacidade de dados de saúde** (especialmente crítico para BioTrace)
+- Violação de privacidade, exposição de dados pessoais ou uso indevido de informações confidenciais
 
 ---
 

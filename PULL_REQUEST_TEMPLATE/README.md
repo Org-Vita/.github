@@ -31,8 +31,8 @@ Template de Pull Request padronizado para todos os repositórios da VITA.
 - [ ] Comentários para lógica complexa
 - [ ] CHANGELOG atualizado (se aplicável)
 
-### 🔒 Segurança e Privacidade (BioTrace - Obrigatório)
-- [ ] **NÃO** expõe dados de saúde em logs, erros ou responses
+### 🔒 Segurança e Privacidade (quando aplicável)
+- [ ] **NÃO** expõe dados pessoais, credenciais ou informações confidenciais em logs, erros ou respostas
 - [ ] **NUNCA** hardcodeia credenciais, tokens ou chaves
 - [ ] Validação/sanitização de entrada adequada
 - [ ] Controles de autorização/permissão implementados
@@ -49,7 +49,7 @@ Template de Pull Request padronizado para todos os repositórios da VITA.
 
 ### Via Terminal (GitHub CLI)
 ```bash
-gh pr create --title "feat(exams): adiciona importação PDF"
+gh pr create --title "feat(api): adiciona endpoint de consulta"
 # Abre editor com template preenchido → preenche → salva → PR criado
 ```
 
@@ -67,8 +67,8 @@ O template **não define a mensagem de merge** — use o [`MERGE_COMMIT_TEMPLATE
 
 ```bash
 gh pr merge 42 --merge \
-  --subject "feat(exams): adiciona importação PDF digital" \
-  --body "Implementa extração de texto nativo para PDFs digitais...
+  --subject "feat(api): adiciona endpoint de consulta" \
+  --body "Implementa o novo endpoint e padroniza a resposta...
 
 Closes #42
 Co-Authored-By: Murilo <murilo.belizario12@gmail.com>

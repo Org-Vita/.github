@@ -7,7 +7,7 @@ body:
     attributes:
       value: |
         Tem uma dúvida técnica? Antes de abrir, verifique:
-        - [Documentação do BioTrace](https://github.com/CaioStack/BioTrace/tree/develop/docs)
+        - [Documentação do projeto](https://github.com/orgs/Org-Vita/repositories)
         - [Discussões da Organização](https://github.com/orgs/Org-Vita/discussions)
         - Issues existentes (abertas e fechadas)
 
@@ -15,7 +15,7 @@ body:
     id: project
     attributes:
       label: Projeto Relacionado
-      placeholder: "Ex: BioTrace"
+      placeholder: "Ex: projeto"
     validations:
       required: true
 
@@ -31,7 +31,7 @@ body:
         - Backend / API
         - DevOps / CI/CD / Deploy
         - Segurança / Privacidade / LGPD
-        - Extração PDF / OCR (BioTrace)
+        - Processamento e importação de dados
         - Processo de desenvolvimento / Git flow
         - Outro
     validations:
@@ -63,9 +63,9 @@ body:
   - type: checkboxes
     id: learning
     attributes:
-      label: Objetivo de Aprendizado (Murilo)
+      label: Objetivo de Aprendizado
       options:
-        - label: Gostaria de entender o "porquê" da resposta, não apenas a solução
+        - label: Gostaria de compreender os motivos por trás da resposta, não apenas a solução
           required: false
-        - label: Quero aprender a construir e manter, não apenas receber a resposta
+        - label: Quero compreender como construir e manter a solução
           required: false

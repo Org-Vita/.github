@@ -1,10 +1,10 @@
-# Configuração de templates de Issues - VITA Organization
+# Configuração dos templates de issues da VITA
 # Este arquivo configura o seletor de templates na criação de issues
 
 blank_issues_enabled: false
 contact_links:
-  - name: 📖 Documentação BioTrace
-    url: https://github.com/CaioStack/BioTrace/tree/develop/docs
+  - name: 📖 Repositórios da VITA
+    url: https://github.com/orgs/Org-Vita/repositories
     about: Consulte a documentação técnica antes de abrir uma issue
   - name: 💬 Discussões Gerais
     url: https://github.com/orgs/Org-Vita/discussions

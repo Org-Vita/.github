@@ -2,16 +2,17 @@
 
 # VITA
 
-### Ciência, tecnologia e inovação
-
 Uma organização independente para idealizar, desenvolver e administrar projetos, pesquisas e iniciativas.
 
 <br>
 
-![Organização](https://img.shields.io/badge/organiza%C3%A7%C3%A3o-independente-555555?style=flat-square)
-![Áreas](https://img.shields.io/badge/%C3%A1reas-ci%C3%AAncia%20%C2%B7%20tecnologia%20%C2%B7%20engenharia-555555?style=flat-square)
-![Projeto inicial](https://img.shields.io/badge/projeto%20inicial-BioTrace-555555?style=flat-square)
-![Estado](https://img.shields.io/badge/BioTrace-em%20planejamento-555555?style=flat-square)
+<p>
+  <img src="https://img.shields.io/badge/Organizacao-Independente-5482B4" alt="Organização independente">
+  <img src="https://img.shields.io/badge/Atuacao-Multidisciplinar-5482B4" alt="Atuação multidisciplinar">
+  <img src="https://img.shields.io/badge/Area-Ciencia%20e%20pesquisa-5482B4" alt="Ciência e pesquisa">
+  <img src="https://img.shields.io/badge/Area-Tecnologia%20e%20engenharia-5482B4" alt="Tecnologia e engenharia">
+  <img src="https://img.shields.io/badge/Foco-Inovacao-5482B4" alt="Inovação">
+</p>
 
 </div>
 
@@ -32,34 +33,13 @@ Ela não se limita a um único setor. Cada projeto tem propósito, identidade e 
 | **Inovação** | Transformação de ideias em projetos concretos. |
 | **Empreendedorismo** | Construção de iniciativas com propósito e sustentabilidade. |
 
-## 🧬 Projeto inicial: BioTrace
+## 🚀 Projetos e iniciativas
 
-O **BioTrace** é uma iniciativa independente de tecnologia em saúde, e o primeiro projeto da VITA.
-
-Exames laboratoriais costumam ficar espalhados entre PDFs, dispositivos, e-mails e plataformas de laboratórios, o que dificulta consultar o histórico e comparar resultados ao longo do tempo. O BioTrace propõe uma aplicação web que centraliza esses exames, organiza os resultados e permite acompanhar sua evolução.
-
-```mermaid
-flowchart LR
-    A["Envio do<br/>exame em PDF"] --> B["Extração dos<br/>resultados"]
-    B --> C["Conferência e<br/>correção"]
-    C --> D["Histórico<br/>do perfil"]
-    D --> E["Evolução dos<br/>indicadores"]
-```
-
-| | |
-|---|---|
-| **Plataforma** | Aplicação web, para computadores e dispositivos móveis |
-| **Primeiro exame** | Hemograma completo |
-| **Importação inicial** | Arquivos PDF |
-| **Princípio central** | Privacidade e proteção dos dados dos usuários |
-| **Estado atual** | Em planejamento e estruturação |
-
-> [!NOTE]
-> O BioTrace ainda não possui versão funcional. As funcionalidades descritas representam o escopo planejado.
+A VITA reúne projetos independentes, cada um com seus próprios objetivos, tecnologias, equipes e ciclos de desenvolvimento. Novas iniciativas poderão surgir em diferentes áreas conforme as ideias amadureçam e encontrem condições para serem desenvolvidas.
 
 ## 🤝 Participação
 
-Projetos da VITA poderão receber contribuições de estudantes, desenvolvedores, pesquisadores, professores e profissionais de saúde, conforme as necessidades de cada etapa. Parcerias só serão apresentadas como oficiais depois de formalizadas.
+Projetos da VITA poderão receber contribuições de estudantes, desenvolvedores, pesquisadores, professores e profissionais de diferentes áreas, conforme as necessidades de cada iniciativa. Parcerias só serão apresentadas como oficiais depois de formalizadas.
 
 ## 👥 Equipe
 
