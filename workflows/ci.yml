@@ -219,9 +219,12 @@ jobs:
         run: npm run build --if-present
 
       # Exemplo: Build Rust
-      - name: Build Rust
+      - name: Setup Rust
         if: hashFiles('**/Cargo.toml') != ''
         uses: dtolnay/rust-toolchain@stable
+
+      - name: Build Rust
+        if: hashFiles('**/Cargo.toml') != ''
         run: cargo build --release --all-features
 
   # ===========================================
