@@ -8,7 +8,7 @@
 # feat(api): adiciona endpoint de consulta
 # fix(ui): corrige alinhamento de componente
 # docs(readme): atualiza instruções de deploy para staging
-# refactor(db): normaliza tabela de indicadores laboratoriais
+# refactor(db): simplifica estrutura de registros
 # privacy(api): protege informações confidenciais
 # security(api): valida dados recebidos
 #
@@ -28,14 +28,10 @@
 # └────────────────────────────────────────────────────────────┘
 #
 # ┌─── ESCOPOS (ONDE mexeu?) ────────────────────────┐
-# │ auth    → login, JWT, roles, permissions                   │
+
 # │ api     → endpoints e integrações                    │
 # │ ui      → interface e experiência do usuário                 │
 # │ db      → persistência e consultas                │
-# │ profiles → perfis usuário, múltiplos perfis                │
-# │ sharing → compartilhamento profissionais, links temp       │
-# │ dashboard → gráficos, evolução, visualização               │
-# │ diary   → diário saúde, sintomas, medicamentos             │
 # │ api     → endpoints, controllers, routes                   │
 # │ web     → frontend, páginas, componentes                   │
 # │ db      → migrations, schemas, models, queries             │
