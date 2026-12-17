@@ -30,7 +30,7 @@
 
 ---
 
-## Escopos Comuns (BioTrace)
+## Exemplos de escopos
 
 - `auth` - Autenticação/Autorização
 - `pdf` - Processamento/Extração de PDF
@@ -116,7 +116,7 @@ BREAKING CHANGE: <descrição da quebra e como migrar>
 
 ---
 
-## Regras para BioTrace
+## Orientações gerais
 
 1. **Sempre** referencie a issue relacionada (`Closes #X` ou `Refs #X`)
 2. **Nunca** faça commit direto na `main` - use PR + merge
