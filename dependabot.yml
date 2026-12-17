@@ -60,7 +60,7 @@ updates:
         update-types: ["minor", "patch"]
         dependency-type: "production"
 
-  # Python (possível backend BioTrace, scripts, OCR)
+  # Python (projetos e ferramentas em Python)
   - package-ecosystem: "pip"
     directory: "/"
     schedule:
@@ -74,7 +74,7 @@ updates:
     commit-message:
       prefix: "chore(deps)"
 
-  # Rust (possível backend BioTrace, CLI tools)
+  # Rust (projetos e ferramentas em Rust)
   - package-ecosystem: "cargo"
     directory: "/"
     schedule:
