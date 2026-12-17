@@ -2,7 +2,7 @@
 # Script: setup-git-hooks.sh
 # Configura templates e hooks de commit no repositório atual
 # Uso: bash .github/setup-git-hooks.sh
-# (Execute DENTRO do repositório do projeto, ex: BioTrace/)
+# (Execute dentro do repositório em que os hooks serão configurados)
 
 set -e
 
@@ -45,9 +45,9 @@ if [ ! -f ".gitmessage" ]; then
         cat > .gitmessage << 'EOF'
 # <tipo>(<escopo>): <descrição curta imperativa, máx 72 chars>
 # Tipos: feat, fix, docs, style, refactor, perf, test, chore, ci, security, privacy
-# Escopos: auth, pdf, ocr, exams, profiles, sharing, dashboard, diary, api, web, db, infra, docs
+# Escopos sugeridos: api, web, ui, frontend, backend, db, infra, docs, tests, config, auth
 #
-# Exemplo: feat(exams): adiciona importação de hemograma via PDF
+# Exemplo: feat(api): adiciona endpoint de consulta
 #
 # Corpo opcional (motivação)
 #
@@ -150,6 +150,6 @@ echo ""
 echo "Próximos passos:"
 echo "  1. Faça um commit de teste: git commit (vai abrir editor com template)"
 echo "  2. Teste validação: git commit -m 'tipo invalido: descrição' (deve falhar)"
-echo "  3. Commit válido: git commit -m 'feat(exams): adiciona importação PDF'"
+echo "  3. Commit válido: git commit -m 'feat(api): adiciona endpoint'"
 echo ""
 echo "Dica: Adicione este script ao README do projeto para novos contribuidores!"
