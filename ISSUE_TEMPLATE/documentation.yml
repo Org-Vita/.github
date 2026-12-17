@@ -13,7 +13,7 @@ body:
     attributes:
       label: Projeto
       description: Qual projeto da VITA?
-      placeholder: "Ex: BioTrace, VITA Website, Org-Vita/.github"
+      placeholder: "Ex: projeto, VITA Website, Org-Vita/.github"
     validations:
       required: true
 
