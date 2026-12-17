@@ -31,7 +31,7 @@ Template de Pull Request padronizado para todos os repositórios da VITA.
 - [ ] Comentários para lógica complexa
 - [ ] CHANGELOG atualizado (se aplicável)
 
-### 🔒 Segurança e Privacidade (BioTrace - Obrigatório)
+### 🔒 Segurança e Privacidade (quando aplicável)
 - [ ] **NÃO** expõe dados de saúde em logs, erros ou responses
 - [ ] **NUNCA** hardcodeia credenciais, tokens ou chaves
 - [ ] Validação/sanitização de entrada adequada
