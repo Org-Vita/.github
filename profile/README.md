@@ -7,12 +7,12 @@ Uma organização independente para idealizar, desenvolver e administrar projeto
 <br>
 
 <p>
-  <img src="https://img.shields.io/badge/Organiza%C3%A7%C3%A3o-Independente-5482B4" alt="Organização independente">
-  <img src="https://img.shields.io/badge/Atua%C3%A7%C3%A3o-Multidisciplinar-5482B4" alt="Atuação multidisciplinar">
-  <img src="https://img.shields.io/badge-%C3%81rea-Ci%C3%AAncia%20e%20pesquisa-5482B4" alt="Ciência e pesquisa">
-  <img src="https://img.shields.io/badge-%C3%81rea-Tecnologia%20e%20engenharia-5482B4" alt="Tecnologia e engenharia">
-  <img src="https://img.shields.io/badge-Foco-Inova%C3%A7%C3%A3o-5482B4" alt="Inovação">
-  <img src="https://img.shields.io/badge-Iniciativas-Empreendedorismo-5482B4" alt="Empreendedorismo">
+  <img src="https://img.shields.io/badge/Organizacao-Independente-5482B4" alt="Organização independente">
+  <img src="https://img.shields.io/badge/Atuacao-Multidisciplinar-5482B4" alt="Atuação multidisciplinar">
+  <img src="https://img.shields.io/badge/Area-Ciencia%20e%20pesquisa-5482B4" alt="Ciência e pesquisa">
+  <img src="https://img.shields.io/badge/Area-Tecnologia%20e%20engenharia-5482B4" alt="Tecnologia e engenharia">
+  <img src="https://img.shields.io/badge/Foco-Inovacao-5482B4" alt="Inovação">
+  <img src="https://img.shields.io/badge/Iniciativas-Empreendedorismo-5482B4" alt="Empreendedorismo">
 </p>
 
 </div>
