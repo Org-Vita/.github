@@ -55,30 +55,6 @@ Este repositório define templates, políticas e automações compartilhadas ent
 
 ---
 
-## ⚙️ Como Usar Em Um Novo Repositório
-
-```bash
-# 1. No repo do projeto (ex: BioTrace)
-cd /caminho/do/projeto
-
-# 2. Copia arquivos desejados
-cp -r ../.github/ISSUE_TEMPLATE .github/
-cp ../.github/PULL_REQUEST_TEMPLATE/pull_request_template.md .github/PULL_REQUEST_TEMPLATE/
-cp ../.github/.gitmessage .github/
-cp ../.github/hooks/commit-msg .github/hooks/
-cp ../.github/setup-git-hooks.sh .github/
-
-# 3. Roda setup (instala template + hooks + configs)
-bash .github/setup-git-hooks.sh
-
-# 4. Adapta para o projeto (ex: workflows/ci.yml com stack real)
-# 5. Importa labels: gh label import < .github/labels.yml
-```
-
-> **Nota**: Arquivos em `.github/` do repositório do projeto **sobrescrevem** os da organização.
-
----
-
 ## 🔐 Segurança e Privacidade (Inegociável)
 
 - **Dados de saúde = dados sensíveis** (LGPD Art. 5º, II)
