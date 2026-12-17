@@ -5,23 +5,23 @@
 <div align="center">
 
   <p>
-    <a href="https://github.com/Org-Vita/.github/stargazers" style="text-decoration:none">
-      <img src="https://img.shields.io/github/stars/Org-Vita/.github?label=Stars&logo=github&color=5482B4" alt="Stars">
+    <a href="ISSUE_TEMPLATE/">
+      <img src="https://img.shields.io/badge/Templates-Issues-5482B4" alt="Templates de Issues">
     </a>
-    <a href="https://github.com/Org-Vita/.github/actions/workflows/ci.yml" style="text-decoration:none">
-      <img src="https://img.shields.io/github/actions/workflow/status/Org-Vita/.github/ci.yml?branch=develop&label=CI&logo=github&color=5482B4" alt="CI">
+    <a href="PULL_REQUEST_TEMPLATE/">
+      <img src="https://img.shields.io/badge/Templates-Pull%20Requests-5482B4" alt="Template de Pull Requests">
     </a>
-    <a href="https://github.com/Org-Vita/.github/commits/develop/" style="text-decoration:none">
-      <img src="https://img.shields.io/github/last-commit/Org-Vita/.github/develop?label=Last%20commit&color=5482B4" alt="Último commit">
+    <a href="workflows/">
+      <img src="https://img.shields.io/badge/Automação-GitHub%20Actions-5482B4" alt="Workflows de automação">
     </a>
-    <a href="https://github.com/Org-Vita/.github/issues" style="text-decoration:none">
-      <img src="https://img.shields.io/github/issues/Org-Vita/.github?label=Issues&color=5482B4" alt="Issues abertas">
+    <a href="hooks/">
+      <img src="https://img.shields.io/badge/Padronização-Git%20Hooks-5482B4" alt="Git Hooks">
     </a>
-    <a href="https://github.com/Org-Vita/.github/pulls" style="text-decoration:none">
-      <img src="https://img.shields.io/github/issues-pr/Org-Vita/.github?label=Pull%20requests&color=5482B4" alt="Pull requests abertos">
+    <a href="SECURITY.md">
+      <img src="https://img.shields.io/badge/Políticas-Segurança-5482B4" alt="Política de segurança">
     </a>
-    <a href="https://github.com/Org-Vita/.github/graphs/contributors" style="text-decoration:none">
-      <img src="https://img.shields.io/github/contributors/Org-Vita/.github?label=Contributors&color=5482B4" alt="Contribuidores">
+    <a href="dependabot.yml">
+      <img src="https://img.shields.io/badge/Dependências-Dependabot-5482B4" alt="Atualização de dependências">
     </a>
   </p>
 </div>
