@@ -48,7 +48,7 @@ Fixes #
 - [ ] Documentação técnica atualizada (se aplicável)
 
 ### Segurança e Privacidade
-- [ ] **NÃO** expõe dados de saúde/sensíveis em logs, erros ou responses
+- [ ] **NÃO** expõe dados pessoais, credenciais ou informações confidenciais em logs, erros ou respostas
 - [ ] **NÃO** hardcodeia credenciais, tokens ou chaves
 - [ ] Validação de entrada adequada (sanitização, validação)
 - [ ] Controles de autorização/permissão implementados (se aplicável)
