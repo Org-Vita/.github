@@ -1,126 +1,95 @@
-# Mensagem de Merge Commit
+# Modelo de Mensagem de Commit
 
-## Formato Padrão
+## Formato
 
 ```
 <tipo>(<escopo>): <descrição curta>
 
-<corpo opcional com contexto, motivação, breaking changes>
+<contexto ou motivação, quando necessário>
 
-<rodapé com referências a issues, breaking changes, co-autores>
+<referência a issues ou mudanças incompatíveis>
 ```
 
----
+## Tipos de commit
 
-## Tipos Permitidos
+| Tipo | Quando usar | Exemplo |
+|---|---|---|
+| `feat` | Nova funcionalidade | `feat(api): adiciona endpoint de consulta` |
+| `fix` | Correção de problema | `fix(ui): corrige alinhamento do menu` |
+| `docs` | Documentação | `docs(readme): atualiza instruções de instalação` |
+| `style` | Formatação sem alterar lógica | `style: padroniza formatação do código` |
+| `refactor` | Reestruturação interna | `refactor(core): simplifica validação de entrada` |
+| `perf` | Melhoria de desempenho | `perf(api): otimiza consulta de registros` |
+| `test` | Testes | `test(api): adiciona testes de integração` |
+| `chore` | Manutenção e dependências | `chore(deps): atualiza dependências` |
+| `ci` | Integração e entrega contínuas | `ci: ajusta execução dos testes` |
+| `security` | Segurança | `security(auth): reforça controle de acesso` |
+| `privacy` | Privacidade | `privacy(core): reduz exposição de informações` |
 
-| Tipo | Descrição | Exemplo |
-|------|-----------|---------|
-| `feat` | Nova funcionalidade | `feat(auth): adiciona login com OAuth2` |
-| `fix` | Correção de bug | `fix(pdf): corrige parsing de hemograma com OCR` |
-| `docs` | Documentação | `docs(readme): atualiza instruções de deploy` |
-| `style` | Formatação (sem mudança de lógica) | `style: formata código com prettier` |
-| `refactor` | Refatoração (sem bug fix nem feature) | `refactor(db): simplifica queries de exames` |
-| `perf` | Performance | `perf(api): otimiza busca de histórico` |
-| `test` | Testes | `test(extract): adiciona testes unitários OCR` |
-| `chore` | Manutenção (build, deps, configs) | `chore(deps): atualiza dependências` |
-| `ci` | CI/CD | `ci: adiciona workflow de deploy staging` |
-| `security` | Segurança | `security: sanitiza input de upload PDF` |
-| `privacy` | Privacidade/LGPD | `privacy: adiciona log de acesso a dados sensíveis` |
+## Escopos
 
----
+O escopo deve representar a parte do projeto afetada. Exemplos comuns:
 
-## Exemplos de escopos
+- `api` — APIs e integrações;
+- `web`, `ui` ou `frontend` — interface;
+- `backend` ou `core` — lógica da aplicação;
+- `db` — banco de dados;
+- `infra` — infraestrutura e implantação;
+- `tests` — testes;
+- `docs` — documentação.
 
-- `auth` - Autenticação/Autorização
-- `pdf` - Processamento/Extração de PDF
-- `ocr` - Reconhecimento óptico de caracteres
-- `exams` - Gestão de exames/indicadores
-- `profiles` - Perfis de usuário/múltiplos perfis
-- `sharing` - Compartilhamento com profissionais
-- `dashboard` - Visualização/gráficos
-- `diary` - Diário de saúde
-- `api` - API/Backend
-- `web` - Frontend/Web
-- `db` - Banco de dados/Migrations
-- `infra` - Infraestrutura/Deploy
-- `docs` - Documentação
-
----
+Esses exemplos não formam uma lista obrigatória. Cada repositório pode definir escopos adequados à sua arquitetura.
 
 ## Exemplos
 
-### Feature Simples
-```
-feat(exams): adiciona importação de hemograma via PDF digital
+### Nova funcionalidade
 
-Implementa extração de texto de PDFs digitais (não digitalizados)
-para hemograma completo. Inclui validação de campos obrigatórios
-e interface de conferência pelo usuário.
+```
+feat(api): adiciona endpoint de consulta
+
+Permite consultar os registros associados ao recurso solicitado
+e retorna uma resposta padronizada.
 
 Closes #42
 ```
 
-### Bug Fix
-```
-fix(ocr): corrige leitura de valores decimais com vírgula
+### Correção
 
-O Tesseract retornava valores como "12,5" em vez de "12.5",
-causando erro de parsing. Adicionada normalização de separador
-decimal baseada na localidade do laboratório.
+```
+fix(ui): corrige posicionamento do menu
+
+Ajusta o comportamento do menu em telas menores para evitar
+sobreposição com o conteúdo.
 
 Fixes #127
 ```
 
-### Breaking Change
+### Mudança incompatível
+
 ```
-feat(api)!: altera estrutura de resposta de exames
+feat(api)!: altera formato da resposta
 
-BREAKING CHANGE: O campo `results` agora é um objeto indexado
-por código LOINC em vez de array. Clientes devem migrar para
-usar `exam.results[loinc_code].value`.
+BREAKING CHANGE: a resposta passa a utilizar uma estrutura
+padronizada. Os consumidores devem atualizar o tratamento
+dos campos retornados.
 
-Migration guide: docs/migration-v2.md
 Closes #200
 ```
 
-### Refatoração
-```
-refactor(db): normaliza tabela de indicadores laboratoriais
+## Rodapés
 
-Separa `indicators` em `indicator_definitions` (metadados: nome,
-unidade, referência, categoria) e `indicator_values` (valores
-por exame). Reduz duplicação e facilita novos tipos de exame.
-```
+- `Closes #123` — fecha a issue relacionada;
+- `Fixes #123` — indica correção relacionada;
+- `Refs #123` — referencia sem fechar;
+- `BREAKING CHANGE:` — descreve uma mudança incompatível.
 
----
+## Orientações
 
-## Rodapé Obrigatório
+1. Escreva mensagens claras e objetivas;
+2. Utilize português nas descrições;
+3. Prefira um escopo específico e coerente com o projeto;
+4. Relacione a issue correspondente quando houver;
+5. Nunca inclua senhas, tokens, chaves ou dados confidenciais em mensagens de commit;
+6. Siga o fluxo de branches e revisão definido no repositório.
 
-### Referências
-- `Closes #<número>` - Fecha a issue automaticamente no merge
-- `Fixes #<número>` - Sinônimo de Closes
-- `Refs #<número>` - Referencia sem fechar
-- `Relates to #<número>` - Relacionado
-
-### Co-autores
-```
-Co-Authored-By: Nome <email@exemplo.com>
-Co-Authored-By: Claude Code <noreply@anthropic.com>
-```
-
-### Breaking Changes
-```
-BREAKING CHANGE: <descrição da quebra e como migrar>
-```
-
----
-
-## Orientações gerais
-
-1. **Sempre** referencie a issue relacionada (`Closes #X` ou `Refs #X`)
-2. **Nunca** faça commit direto na `main` - use PR + merge
-3. **Sempre** inclua `Co-Authored-By: Claude Code <noreply@anthropic.com>` se IA auxiliou
-4. **Privacidade**: Nunca inclua dados reais de saúde em mensagens de commit
-5. **Escopo**: Use escopo específico, não genérico
-6. **Idioma**: Português para mensagens (equipe brasileira), inglês aceito para termos técnicos
+A estrutura segue a convenção [Conventional Commits](https://www.conventionalcommits.org/).
