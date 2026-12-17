@@ -41,13 +41,13 @@ contact_links:
 
 ---
 
-## 📝 Especificidades projeto
+## 📝 Orientações gerais
 
-Todos os templates incluem validações de **privacidade/LGPD**:
+Os templates incluem campos para registrar requisitos relevantes de **segurança e privacidade**:
 
 - **Bug/Feature**: Checkboxes para registrar requisitos de segurança e privacidade aplicáveis
 - **Feature**: Checkboxes de alinhamento com os objetivos e limites do projeto
-- **Question**: Foco em aprendizado (Murilo é estudante)
+- **Question**: Incentiva a descrição do contexto e do que já foi pesquisado
 
 ---
 
