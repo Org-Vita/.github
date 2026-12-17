@@ -99,11 +99,11 @@ body:
     attributes:
       label: Alinhamento com os objetivos do projeto
       options:
-        - label: Está alinhado com o escopo atual (exames de sangue, hemograma, PDF, web app)
+        - label: Está alinhado com os objetivos e o escopo atual do projeto
           required: true
         - label: NÃO adiciona complexidade desnecessária ou abstrações prematuras
           required: true
-        - label: Respeita princípios de privacidade e segurança de dados de saúde
+        - label: Respeita os princípios de privacidade e segurança aplicáveis
           required: true
 
   - type: checkboxes
@@ -111,7 +111,7 @@ body:
     attributes:
       label: Privacidade e Dados Sensíveis
       options:
-        - label: Esta feature NÃO expõe dados de saúde sem consentimento explícito
+        - label: Esta funcionalidade não expõe informações confidenciais nem permite acesso sem autorização
           required: true
         - label: Se lida com dados sensíveis, inclui controles de acesso/permissão
           required: true
